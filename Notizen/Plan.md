@@ -1,7 +1,7 @@
 # Blunderland – Plan v1.0
 
 Kostenlose Schach-Web-App im Stil von chess.com, für mich und meine Freunde.
-Status: Anforderungen geklärt, Plan angepasst (2026-12-18), wartet auf Startfreigabe.
+Status: **Version 1 fertig** (2026-12-18). Nächster Schritt: GitHub-Repository + GitHub Pages, danach Version 2.
 
 ## Eckdaten
 | Thema | Entscheidung |
@@ -73,3 +73,11 @@ Status: Anforderungen geklärt, Plan angepasst (2026-12-18), wartet auf Startfre
 - R8 (Anpassung): + freies Analysebrett · Sounds · Animationen · Bots nach Freunden benannt (Details offen)
 - R9: Freundes-Bots Luca (~900, schnell, oft Patzer, auch gute Züge) und Leo (~900–1000, denkt lange, teils Patzer, teils brillant)
 - R10: Lucas Sprüche großspurig/locker: „Boah, das war ja einfach.“, „Jetzt hab ich dich.“, „Easy going.“
+
+## Stand Version 1 (2026-12-18)
+- Umgesetzt: alle V1-Punkte (10 Bots inkl. Luca/Leo, Review, Puzzles: Tagesrätsel + 17 Themen, Eröffnungstrainer mit 11 Eröffnungen, 9 Endspiele, Analysebrett, Sounds, Animationen, Hell/Dunkel, DE/EN)
+- Getestet im Browser: Partie gegen Luca, Aufgeben → Review, Tagesrätsel lösen, Analyse mit Stockfish, Eröffnungstrainer, Endspiel, Handy-Ansicht – keine Fehler
+- Vorschau als privates Claude-Artefakt: https://claude.ai/artifact/6Dhz5CYJkMHFUTSmuvwsyN
+- Bots spielen in der Eröffnung bevorzugt Theoriezüge (wirkt menschlicher)
+- Puzzles stammen aus einer GitHub-Kopie der Lichess-Puzzle-Datenbank (database.lichess.org war in der Cloud-Umgebung gesperrt)
+- Offen: Repository auf GitHub anlegen, GitHub Pages einschalten (Settings → Pages → Source: GitHub Actions)
