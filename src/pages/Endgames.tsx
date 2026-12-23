@@ -2,7 +2,7 @@ import { Chess } from 'chess.js';
 import { useEffect, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import Board from '../components/Board';
-import { MoveList } from '../components/Widgets';
+import { MiniBoard, MoveList } from '../components/Widgets';
 import { ENDGAMES, type Endgame } from '../data/endgames';
 import { Engine } from '../lib/engine';
 import { useT } from '../lib/i18n';
@@ -27,7 +27,7 @@ function List() {
   const solved = progress.get<Record<string, boolean>>('endgames', {});
   return (
     <div className="stack" style={{ gap: 18 }}>
-      <h1>🏁 {tr('Endspiel-Training', 'Endgame training')}</h1>
+      <h1>{tr('Endspiel-Training', 'Endgame training')}</h1>
       <p className="muted" style={{ margin: 0 }}>
         {tr('Übe die wichtigsten Grundendspiele gegen Stockfish in voller Stärke. Der Computer verteidigt sich so gut es geht!', 'Practise the most important basic endgames against full-strength Stockfish. The computer defends as well as it can!')}
       </p>
@@ -35,12 +35,12 @@ function List() {
         {ENDGAMES.map((e) => (
           <button key={e.id} className="card tile stack" style={{ gap: 6 }} onClick={() => go('endgames/' + e.id)}>
             <div className="row" style={{ justifyContent: 'space-between' }}>
-              <div className="big-ico" style={{ margin: 0 }}>{e.icon}</div>
-              {solved[e.id] && <span className="pill">✅ {tr('geschafft', 'done')}</span>}
+              <MiniBoard fen={e.fen} orientation={new Chess(e.fen).turn()} size={96} />
+              {solved[e.id] && <span className="pill">{tr('geschafft', 'done')}</span>}
             </div>
             <h3 style={{ margin: 0 }}>{txt(e.name)}</h3>
             <div className="muted small">{txt(e.desc)}</div>
-            <span className="pill" style={{ alignSelf: 'flex-start' }}>🎯 {goalText(e, tr)}</span>
+            <span className="pill" style={{ alignSelf: 'flex-start' }}>{goalText(e, tr)}</span>
           </button>
         ))}
       </div>
@@ -134,7 +134,7 @@ function Trainer({ eg }: { eg: Endgame }) {
     if (line) {
       const userCp = side === 'w' ? line.cp : -line.cp;
       if (eg.goal === 'promote' && userPromoted.current && userCp > 500) {
-        win(tr('Umgewandelt und klar gewonnen! 👑', 'Promoted and clearly winning! 👑'));
+        win(tr('Umgewandelt und klar gewonnen! ', 'Promoted and clearly winning! '));
         return;
       }
       if (eg.goal === 'draw' && userCp < -600) {
@@ -179,17 +179,17 @@ function Trainer({ eg }: { eg: Endgame }) {
       </div>
       <div className="side">
         <div className="card stack">
-          <h2 style={{ margin: 0 }}>{eg.icon} {txt(eg.name)}</h2>
+          <h2 style={{ margin: 0 }}>{txt(eg.name)}</h2>
           <div className="muted">{txt(eg.desc)}</div>
-          <span className="pill" style={{ alignSelf: 'flex-start' }}>🎯 {goalText(eg, tr)}</span>
+          <span className="pill" style={{ alignSelf: 'flex-start' }}>{goalText(eg, tr)}</span>
           <div className="feedback info">
-            {side === 'w' ? '⚪ ' + tr('Du spielst Weiß', 'You play White') : '⚫ ' + tr('Du spielst Schwarz', 'You play Black')}
+            {side === 'w' ? tr('Du spielst Weiß', 'You play White') : tr('Du spielst Schwarz', 'You play Black')}
             {eg.maxMoves && <span className="muted"> · {tr('Zug', 'Move')} {userMoves()}/{eg.maxMoves}</span>}
             {thinking && <span className="spinner" style={{ width: 14, height: 14, borderWidth: 2, marginLeft: 'auto' }} />}
           </div>
-          {status.kind === 'won' && <div className="feedback ok">🎉 {status.text}</div>}
-          {status.kind === 'lost' && <div className="feedback bad">✗ {status.text}</div>}
-          {showTip ? <div className="feedback info">💡 {txt(eg.tip)}</div> : <button className="btn small" onClick={() => setShowTip(true)}>💡 {tr('Tipp anzeigen', 'Show tip')}</button>}
+          {status.kind === 'won' && <div className="feedback ok">{status.text}</div>}
+          {status.kind === 'lost' && <div className="feedback bad">{status.text}</div>}
+          {showTip ? <div className="feedback info">{txt(eg.tip)}</div> : <button className="btn small" onClick={() => setShowTip(true)}>{tr('Tipp anzeigen', 'Show tip')}</button>}
           <MoveList moves={moves} current={moves.length} onSelect={() => {}} />
           <div className="row">
             <button className="btn small primary" onClick={() => setRun((r) => r + 1)}>↺ {tr('Nochmal', 'Try again')}</button>

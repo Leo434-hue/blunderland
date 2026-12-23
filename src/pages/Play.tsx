@@ -74,7 +74,7 @@ function SetupScreen({ setup, setSetup, onStart }: { setup: Setup; setSetup: (s:
   const others = BOTS.filter((b) => !b.friend);
   const card = (b: Bot) => (
     <button key={b.id} className={'bot-card' + (b.id === setup.botId ? ' on' : '')} onClick={() => setSetup({ ...setup, botId: b.id })}>
-      <Avatar emoji={b.emoji} color={b.color} />
+      <Avatar name={b.name} color={b.color} />
       <div>
         <div style={{ fontWeight: 700 }}>{b.name}</div>
         <div className="muted small">{b.elo} Elo</div>
@@ -92,7 +92,7 @@ function SetupScreen({ setup, setSetup, onStart }: { setup: Setup; setSetup: (s:
       </div>
       <div className="side">
         <div className="card stack" style={{ alignItems: 'center', textAlign: 'center' }}>
-          <Avatar emoji={bot.emoji} color={bot.color} size="lg" />
+          <Avatar name={bot.name} color={bot.color} size="lg" />
           <h2 style={{ margin: 0 }}>{bot.name}</h2>
           <span className="pill">{bot.elo} Elo</span>
           <p className="muted" style={{ margin: 0 }}>{txt(bot.bio)}</p>
@@ -355,7 +355,7 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
     const ms = displayClock(side);
     return (
       <div className="player-bar">
-        {isBot ? <Avatar emoji={bot.emoji} color={bot.color} /> : <Avatar emoji="🙂" color="#c4b5fd" />}
+        {isBot ? <Avatar name={bot.name} color={bot.color} /> : <Avatar name={tr("Du", "You")} color="#d9cbb3" />}
         <div className="flex">
           <div className="name">
             {isBot ? bot.name : tr('Du', 'You')} {isBot && <span className="muted small">({bot.elo})</span>}{' '}
@@ -396,7 +396,7 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
       <div className="side">
         <div className="card stack">
           <div className="row" style={{ flexWrap: 'nowrap' }}>
-            <Avatar emoji={bot.emoji} color={bot.color} />
+            <Avatar name={bot.name} color={bot.color} />
             <div>
               <div style={{ fontWeight: 700 }}>{bot.name}</div>
               <div className="muted small">{bot.friend ? tr('Freund', 'Friend') : 'Bot'} · {bot.elo} Elo</div>
@@ -407,11 +407,11 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
 
         {end && (
           <div className="result-banner">
-            <h2>{playerWon ? tr('Du hast gewonnen! 🎉', 'You won! 🎉') : isDraw ? tr('Unentschieden', 'Draw') : tr(`${bot.name} gewinnt`, `${bot.name} wins`)}</h2>
+            <h2>{playerWon ? tr('Du hast gewonnen!', 'You won!') : isDraw ? tr('Unentschieden', 'Draw') : tr(`${bot.name} gewinnt`, `${bot.name} wins`)}</h2>
             <div>{end.reason} · {end.result}</div>
             <div className="row" style={{ justifyContent: 'center', marginTop: 12 }}>
               <button className="btn" style={{ background: '#fff', color: '#4b2fd0', border: 0 }} onClick={() => go('review/' + end.gameId)}>
-                ⭐ {tr('Partie-Review', 'Game review')}
+                {tr('Partie-Review', 'Game review')}
               </button>
               <button className="btn" onClick={onRematch}>{tr('Revanche', 'Rematch')}</button>
               <button className="btn" onClick={onNew}>{tr('Neuer Gegner', 'New opponent')}</button>
@@ -421,14 +421,14 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
 
         <div className="card stack">
           <div className="small muted" style={{ minHeight: '1.2em' }}>
-            {opening ? `📖 ${opening.eco} · ${opening.name}` : tr('Eröffnung: –', 'Opening: –')}
+            {opening ? `${opening.eco} · ${opening.name}` : tr('Eröffnung: –', 'Opening: –')}
           </div>
           <MoveList moves={moves} current={viewPly ?? moves.length} onSelect={(p) => setViewPly(p === moves.length ? null : p)} />
           {viewPly !== null && (
             <button className="btn small" onClick={() => setViewPly(null)}>{tr('Zurück zur aktuellen Stellung', 'Back to current position')}</button>
           )}
           <div className="row">
-            <button className="btn small" onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}>🔄 {tr('Drehen', 'Flip')}</button>
+            <button className="btn small" onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}>{tr('Drehen', 'Flip')}</button>
             {!end &&
               (confirmResign ? (
                 <>
@@ -437,7 +437,7 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
                   <button className="btn small" onClick={() => setConfirmResign(false)}>{tr('Nein', 'No')}</button>
                 </>
               ) : (
-                <button className="btn small" onClick={() => setConfirmResign(true)} disabled={moves.length < 1}>🏳️ {tr('Aufgeben', 'Resign')}</button>
+                <button className="btn small" onClick={() => setConfirmResign(true)} disabled={moves.length < 1}>{tr('Aufgeben', 'Resign')}</button>
               ))}
             {!end && <button className="btn small" onClick={onNew}>{tr('Abbrechen', 'Abort')}</button>}
           </div>

@@ -21,24 +21,24 @@ function loadPuzzles() {
   return cache;
 }
 
-export const THEMES: Record<string, { icon: string; t: Text; d: Text }> = {
-  mateIn1: { icon: '1️⃣', t: { de: 'Matt in 1', en: 'Mate in 1' }, d: { de: 'Finde das Matt in einem Zug', en: 'Find checkmate in one move' } },
-  mateIn2: { icon: '2️⃣', t: { de: 'Matt in 2', en: 'Mate in 2' }, d: { de: 'Matt in zwei Zügen', en: 'Checkmate in two moves' } },
-  mateIn3: { icon: '3️⃣', t: { de: 'Matt in 3', en: 'Mate in 3' }, d: { de: 'Matt in drei Zügen', en: 'Checkmate in three moves' } },
-  fork: { icon: '🍴', t: { de: 'Gabel', en: 'Fork' }, d: { de: 'Eine Figur greift zwei an', en: 'One piece attacks two' } },
-  pin: { icon: '📌', t: { de: 'Fesselung', en: 'Pin' }, d: { de: 'Die Figur kann nicht weg', en: 'The piece cannot move away' } },
-  skewer: { icon: '🍢', t: { de: 'Spieß', en: 'Skewer' }, d: { de: 'Die wertvolle Figur muss weichen', en: 'The valuable piece must move' } },
-  discoveredAttack: { icon: '🎭', t: { de: 'Abzugsangriff', en: 'Discovered attack' }, d: { de: 'Ziehe eine Figur weg und enthülle einen Angriff', en: 'Move a piece to reveal an attack' } },
-  doubleCheck: { icon: '⚡', t: { de: 'Doppelschach', en: 'Double check' }, d: { de: 'Zwei Figuren geben gleichzeitig Schach', en: 'Two pieces give check at once' } },
-  hangingPiece: { icon: '🎁', t: { de: 'Hängende Figur', en: 'Hanging piece' }, d: { de: 'Schnapp dir ungedeckte Figuren', en: 'Grab undefended pieces' } },
-  trappedPiece: { icon: '🪤', t: { de: 'Gefangene Figur', en: 'Trapped piece' }, d: { de: 'Die Figur kann nicht mehr fliehen', en: 'The piece has no escape' } },
-  sacrifice: { icon: '🔥', t: { de: 'Opfer', en: 'Sacrifice' }, d: { de: 'Gib Material für mehr', en: 'Give material to gain more' } },
-  deflection: { icon: '↪️', t: { de: 'Ablenkung', en: 'Deflection' }, d: { de: 'Lenk den Verteidiger ab', en: 'Lure the defender away' } },
-  attraction: { icon: '🧲', t: { de: 'Hinlenkung', en: 'Attraction' }, d: { de: 'Zieh eine Figur auf ein schlechtes Feld', en: 'Lure a piece onto a bad square' } },
-  backRankMate: { icon: '🧱', t: { de: 'Grundreihenmatt', en: 'Back rank mate' }, d: { de: 'Der König ist hinter seinen Bauern gefangen', en: 'The king is trapped behind its pawns' } },
-  smotheredMate: { icon: '🐴', t: { de: 'Ersticktes Matt', en: 'Smothered mate' }, d: { de: 'Springer-Matt gegen eingeklemmten König', en: 'Knight mate against a boxed-in king' } },
-  promotion: { icon: '👑', t: { de: 'Umwandlung', en: 'Promotion' }, d: { de: 'Mach aus dem Bauern eine Dame', en: 'Turn the pawn into a queen' } },
-  endgame: { icon: '🏁', t: { de: 'Endspiel', en: 'Endgame' }, d: { de: 'Taktik mit wenig Material', en: 'Tactics with few pieces' } },
+export const THEMES: Record<string, { t: Text; d: Text }> = {
+  mateIn1: { t: { de: 'Matt in 1', en: 'Mate in 1' }, d: { de: 'Finde das Matt in einem Zug', en: 'Find checkmate in one move' } },
+  mateIn2: { t: { de: 'Matt in 2', en: 'Mate in 2' }, d: { de: 'Matt in zwei Zügen', en: 'Checkmate in two moves' } },
+  mateIn3: { t: { de: 'Matt in 3', en: 'Mate in 3' }, d: { de: 'Matt in drei Zügen', en: 'Checkmate in three moves' } },
+  fork: { t: { de: 'Gabel', en: 'Fork' }, d: { de: 'Eine Figur greift zwei an', en: 'One piece attacks two' } },
+  pin: { t: { de: 'Fesselung', en: 'Pin' }, d: { de: 'Die Figur kann nicht weg', en: 'The piece cannot move away' } },
+  skewer: { t: { de: 'Spieß', en: 'Skewer' }, d: { de: 'Die wertvolle Figur muss weichen', en: 'The valuable piece must move' } },
+  discoveredAttack: { t: { de: 'Abzugsangriff', en: 'Discovered attack' }, d: { de: 'Ziehe eine Figur weg und enthülle einen Angriff', en: 'Move a piece to reveal an attack' } },
+  doubleCheck: { t: { de: 'Doppelschach', en: 'Double check' }, d: { de: 'Zwei Figuren geben gleichzeitig Schach', en: 'Two pieces give check at once' } },
+  hangingPiece: { t: { de: 'Hängende Figur', en: 'Hanging piece' }, d: { de: 'Schnapp dir ungedeckte Figuren', en: 'Grab undefended pieces' } },
+  trappedPiece: { t: { de: 'Gefangene Figur', en: 'Trapped piece' }, d: { de: 'Die Figur kann nicht mehr fliehen', en: 'The piece has no escape' } },
+  sacrifice: { t: { de: 'Opfer', en: 'Sacrifice' }, d: { de: 'Gib Material für mehr', en: 'Give material to gain more' } },
+  deflection: { t: { de: 'Ablenkung', en: 'Deflection' }, d: { de: 'Lenk den Verteidiger ab', en: 'Lure the defender away' } },
+  attraction: { t: { de: 'Hinlenkung', en: 'Attraction' }, d: { de: 'Zieh eine Figur auf ein schlechtes Feld', en: 'Lure a piece onto a bad square' } },
+  backRankMate: { t: { de: 'Grundreihenmatt', en: 'Back rank mate' }, d: { de: 'Der König ist hinter seinen Bauern gefangen', en: 'The king is trapped behind its pawns' } },
+  smotheredMate: { t: { de: 'Ersticktes Matt', en: 'Smothered mate' }, d: { de: 'Springer-Matt gegen eingeklemmten König', en: 'Knight mate against a boxed-in king' } },
+  promotion: { t: { de: 'Umwandlung', en: 'Promotion' }, d: { de: 'Mach aus dem Bauern eine Dame', en: 'Turn the pawn into a queen' } },
+  endgame: { t: { de: 'Endspiel', en: 'Endgame' }, d: { de: 'Taktik mit wenig Material', en: 'Tactics with few pieces' } },
 };
 
 export function dailyKey(d = new Date()) {
@@ -66,19 +66,19 @@ function Overview({ data }: { data: PuzzleData }) {
   const streak = dailyStreak(dailyDone);
   return (
     <div className="stack" style={{ gap: 20 }}>
-      <h1>🧩 Puzzles</h1>
+      <h1>Puzzles</h1>
       <button className="card tile row" style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }} onClick={() => go('puzzles/daily')}>
         <div className="row" style={{ flexWrap: 'nowrap' }}>
-          <div className="big-ico">📅</div>
+          
           <div>
             <h2 style={{ margin: 0 }}>{tr('Tagesrätsel', 'Daily puzzle')}</h2>
             <div className="muted">
-              {dailyDone[dailyKey()] ? tr('Heute gelöst ✅', 'Solved today ✅') : tr('Das heutige Rätsel – für alle gleich', 'Today’s puzzle – the same for everyone')}
+              {dailyDone[dailyKey()] ? tr('Heute gelöst', 'Solved today') : tr('Das heutige Rätsel – für alle gleich', 'Today’s puzzle – the same for everyone')}
             </div>
           </div>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>🔥 {streak}</div>
+          <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>{streak}</div>
           <div className="muted small">{tr('Tage in Folge', 'day streak')}</div>
         </div>
       </button>
@@ -89,7 +89,7 @@ function Overview({ data }: { data: PuzzleData }) {
           const done = ids.filter((i) => solved[data.puzzles[i][0]]).length;
           return (
             <button key={key} className="card tile stack" style={{ gap: 6 }} onClick={() => go('puzzles/theme/' + key)}>
-              <div className="big-ico" style={{ margin: 0 }}>{th.icon}</div>
+              
               <h3 style={{ margin: 0 }}>{txt(th.t)}</h3>
               <div className="muted small">{txt(th.d)}</div>
               <div className="progress"><div style={{ width: `${(done / Math.max(1, ids.length)) * 100}%` }} /></div>
@@ -122,8 +122,8 @@ function Daily({ data }: { data: PuzzleData }) {
   return (
     <PuzzleSolver
       puzzle={p}
-      title={`📅 ${tr('Tagesrätsel', 'Daily puzzle')} · ${new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'de-DE', { dateStyle: 'long' })}`}
-      subtitle={done ? tr('Heute schon gelöst ✅ – du kannst es trotzdem nochmal spielen.', 'Already solved today ✅ – you can still replay it.') : undefined}
+      title={`${tr('Tagesrätsel', 'Daily puzzle')} · ${new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'de-DE', { dateStyle: 'long' })}`}
+      subtitle={done ? tr('Heute schon gelöst – du kannst es trotzdem nochmal spielen.', 'Already solved today – you can still replay it.') : undefined}
       onSolved={() => {
         const d = progress.get<Record<string, boolean>>('daily', {});
         d[key] = true;
@@ -132,7 +132,7 @@ function Daily({ data }: { data: PuzzleData }) {
       }}
       footer={
         <div className="row">
-          <button className="btn" onClick={() => go('puzzles')}>🧩 {tr('Mehr Puzzles nach Thema', 'More puzzles by theme')}</button>
+          <button className="btn" onClick={() => go('puzzles')}>{tr('Mehr Puzzles nach Thema', 'More puzzles by theme')}</button>
         </div>
       }
     />
@@ -164,8 +164,8 @@ function ThemeTrainer({ data, theme }: { data: PuzzleData; theme: string }) {
     <PuzzleSolver
       key={puzzle[0] + n}
       puzzle={puzzle}
-      title={`${th.icon} ${txt(th.t)}`}
-      subtitle={streak > 1 ? tr(`🔥 ${streak} richtig in Folge`, `🔥 ${streak} correct in a row`) : undefined}
+      title={txt(th.t)}
+      subtitle={streak > 1 ? tr(`${streak} richtig in Folge`, `${streak} correct in a row`) : undefined}
       onSolved={(first) => {
         const s = progress.get<Record<string, boolean>>('puzzlesSolved', {});
         s[puzzle[0]] = true;
@@ -309,13 +309,13 @@ function PuzzleSolver({
           <h2 style={{ margin: 0 }}>{title}</h2>
           {subtitle && <div className="muted small">{subtitle}</div>}
           <div className="feedback info">
-            <span style={{ fontSize: '1.4rem' }}>{playerColor === 'w' ? '⚪' : '⚫'}</span>
+            <span className={'side-dot ' + playerColor} />
             {playerColor === 'w' ? tr('Weiß am Zug – finde den besten Zug!', 'White to move – find the best move!') : tr('Schwarz am Zug – finde den besten Zug!', 'Black to move – find the best move!')}
           </div>
-          {state === 'wrong' && <div className="feedback bad">✗ {tr('Das ist nicht der Zug. Versuch’s nochmal!', 'That’s not it. Try again!')}</div>}
-          {state === 'playing' && step > 1 && <div className="feedback ok">✓ {tr('Richtig! Weiter so …', 'Correct! Keep going …')}</div>}
-          {state === 'solved' && <div className="feedback ok">🎉 {failed ? tr('Gelöst (mit Hilfe).', 'Solved (with help).') : tr('Super, gelöst!', 'Great, solved!')}</div>}
-          {state === 'shown' && <div className="feedback info">👀 {tr('So geht die Lösung.', 'Here is the solution.')}</div>}
+          {state === 'wrong' && <div className="feedback bad">{tr('Das ist nicht der Zug. Versuch’s nochmal!', 'That’s not it. Try again!')}</div>}
+          {state === 'playing' && step > 1 && <div className="feedback ok">{tr('Richtig! Weiter so …', 'Correct! Keep going …')}</div>}
+          {state === 'solved' && <div className="feedback ok">{failed ? tr('Gelöst (mit Hilfe).', 'Solved (with help).') : tr('Super, gelöst!', 'Great, solved!')}</div>}
+          {state === 'shown' && <div className="feedback info">{tr('So geht die Lösung.', 'Here is the solution.')}</div>}
           {(state === 'solved' || state === 'shown') && (
             <div className="muted small">
               {tr('Schwierigkeit', 'Rating')}: {rating} · {themes.map((t) => (THEMES[t] ? txt(THEMES[t].t) : t)).join(', ')}
@@ -324,8 +324,8 @@ function PuzzleSolver({
           <div className="row">
             {state !== 'solved' && state !== 'shown' && (
               <>
-                <button className="btn small" onClick={() => { setHint(true); setFailed(true); }}>💡 {tr('Tipp', 'Hint')}</button>
-                <button className="btn small" onClick={showSolution}>👀 {tr('Lösung zeigen', 'Show solution')}</button>
+                <button className="btn small" onClick={() => { setHint(true); setFailed(true); }}>{tr('Tipp', 'Hint')}</button>
+                <button className="btn small" onClick={showSolution}>{tr('Lösung zeigen', 'Show solution')}</button>
               </>
             )}
             {onNext && (state === 'solved' || state === 'shown') && (

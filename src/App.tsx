@@ -13,6 +13,7 @@ import Openings from './pages/Openings';
 import Endgames from './pages/Endgames';
 import History from './pages/History';
 import SettingsPage from './pages/Settings';
+import { PieceIcon } from './components/Widgets';
 
 export default function App() {
   const route = useRoute();
@@ -23,14 +24,13 @@ export default function App() {
     void loadOpenings();
   }, []);
 
-  const nav: [string, string, string][] = [
-    ['', '🏠', tr('Start', 'Home')],
-    ['play', '♟️', tr('Spielen', 'Play')],
-    ['puzzles', '🧩', tr('Puzzles', 'Puzzles')],
-    ['openings', '📖', tr('Eröffnungen', 'Openings')],
-    ['endgames', '🏁', tr('Endspiele', 'Endgames')],
-    ['analysis', '🔍', tr('Analyse', 'Analysis')],
-    ['history', '🗂️', tr('Meine Partien', 'My games')],
+  const nav: [string, 'K' | 'Q' | 'R' | 'B' | 'N' | 'P', string][] = [
+    ['', 'K', tr('Start', 'Home')],
+    ['play', 'P', tr('Spielen', 'Play')],
+    ['puzzles', 'N', tr('Puzzles', 'Puzzles')],
+    ['openings', 'B', tr('Eröffnungen', 'Openings')],
+    ['endgames', 'R', tr('Endspiele', 'Endgames')],
+    ['analysis', 'Q', tr('Analyse', 'Analysis')],
   ];
 
   const page = route[0] ?? '';
@@ -51,20 +51,24 @@ export default function App() {
     <div className="app">
       <nav className="sidebar">
         <a className="logo" href="#/">
-          <img src="pieces/cburnett/wN.svg" alt="" />
-          <span>Blunder<b>land</b></span>
+          <PieceIcon piece="N" size={30} />
+          <span>Blunderland</span>
         </a>
         {nav.map(([path, ico, label]) => (
-          <a key={path} href={'#/' + path} className={'nav-link' + (page === path || (page === 'review' && path === 'history') ? ' active' : '')}>
-            <span className="ico">{ico}</span>
+          <a key={path} href={'#/' + path} className={'nav-link' + (page === path ? ' active' : '')}>
+            <PieceIcon piece={ico} />
             {label}
           </a>
         ))}
-        <div className="spacer" />
-        <a href="#/settings" className={'nav-link' + (page === 'settings' ? ' active' : '')}>
-          <span className="ico">⚙️</span>
+        <div className="nav-sep" />
+        <a href="#/history" className={'nav-link plain' + (page === 'history' || page === 'review' ? ' active' : '')}>
+          {tr('Meine Partien', 'My games')}
+        </a>
+        <a href="#/settings" className={'nav-link plain' + (page === 'settings' ? ' active' : '')}>
           {tr('Einstellungen', 'Settings')}
         </a>
+        <div className="spacer" />
+        <div className="nav-foot muted small">{tr('Kostenlos · Stockfish 19', 'Free · Stockfish 19')}</div>
       </nav>
       <main className="main">
         <div className="page">{content}</div>

@@ -240,7 +240,7 @@ export default function Analysis() {
                   <button key={c + t} className={brush === c + t ? 'on' : ''} onClick={() => setBrush(c + t)}>
                     <img src={pieceUrl(settings.pieces, c, t.toLowerCase() as PieceSymbol)} alt="" />
                   </button>
-                )).concat(c === 'w' ? [<button key="x" className={brush === 'x' ? 'on' : ''} onClick={() => setBrush('x')}>🧽</button>] : [<span key="sp" />]),
+                )).concat(c === 'w' ? [<button key="x" className={brush === 'x' ? 'on' : ''} onClick={() => setBrush('x')}>×</button>] : [<span key="sp" />]),
               )}
             </div>
             <div className="row">
@@ -256,7 +256,7 @@ export default function Analysis() {
             </div>
             {msg && <div className="feedback bad small">{msg}</div>}
             <div className="row">
-              <button className="btn primary" onClick={finishEdit}>✓ {tr('Fertig', 'Done')}</button>
+              <button className="btn primary" onClick={finishEdit}>{tr('Fertig', 'Done')}</button>
               <button className="btn" onClick={() => { setEditing(false); setMsg(null); }}>{tr('Abbrechen', 'Cancel')}</button>
             </div>
           </div>
@@ -264,7 +264,7 @@ export default function Analysis() {
           <>
             <div className="card stack">
               <div className="row" style={{ justifyContent: 'space-between' }}>
-                <h2 style={{ margin: 0 }}>🔍 {tr('Analyse', 'Analysis')}</h2>
+                <h2 style={{ margin: 0 }}>{tr('Analyse', 'Analysis')}</h2>
                 <div className="seg">
                   <button className={engineOn ? 'on' : ''} onClick={() => setEngineOn(true)}>Stockfish</button>
                   <button className={!engineOn ? 'on' : ''} onClick={() => setEngineOn(false)}>{tr('Aus', 'Off')}</button>
@@ -285,11 +285,11 @@ export default function Analysis() {
               <div className="small muted">{lookupOpening(cur.fen)?.name ?? ''}</div>
               <MoveList moves={moves} current={ply} onSelect={setPly} />
               <NavButtons ply={ply} max={positions.length - 1} setPly={setPly}
-                extra={<button className="btn small" onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}>🔄</button>} />
+                extra={<button className="btn small" onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}>{tr('Drehen', 'Flip')}</button>} />
               <div className="row">
-                <button className="btn small" onClick={() => { setEditFen(cur.fen); setEditTurn(new Chess(cur.fen).turn()); setEditing(true); setMsg(null); }}>✏️ {tr('Stellung aufbauen', 'Set up position')}</button>
+                <button className="btn small" onClick={() => { setEditFen(cur.fen); setEditTurn(new Chess(cur.fen).turn()); setEditing(true); setMsg(null); }}>{tr('Stellung aufbauen', 'Set up position')}</button>
                 <button className="btn small" onClick={() => { setStartFen(START); setMoves([]); setPly(0); }}>↺ {tr('Neu', 'Reset')}</button>
-                <button className="btn small primary" disabled={moves.length < 2} onClick={startReview}>⭐ {tr('Partie-Review', 'Game review')}</button>
+                <button className="btn small primary" disabled={moves.length < 2} onClick={startReview}>{tr('Partie-Review', 'Game review')}</button>
               </div>
             </div>
             <div className="card stack">
@@ -301,8 +301,8 @@ export default function Analysis() {
               <textarea rows={4} placeholder={tr('PGN hier einfügen …', 'Paste PGN here …')} value={pgnText} onChange={(e) => setPgnText(e.target.value)} />
               <div className="row">
                 <button className="btn small" onClick={() => loadPgn(pgnText)}>{tr('PGN laden', 'Load PGN')}</button>
-                <button className="btn small" onClick={() => { void navigator.clipboard?.writeText(cur.fen); setMsg(tr('FEN kopiert.', 'FEN copied.')); }}>📋 FEN</button>
-                <button className="btn small" onClick={() => { void navigator.clipboard?.writeText(pgnOut()); setMsg(tr('PGN kopiert.', 'PGN copied.')); }}>📋 PGN</button>
+                <button className="btn small" onClick={() => { void navigator.clipboard?.writeText(cur.fen); setMsg(tr('FEN kopiert.', 'FEN copied.')); }}>FEN</button>
+                <button className="btn small" onClick={() => { void navigator.clipboard?.writeText(pgnOut()); setMsg(tr('PGN kopiert.', 'PGN copied.')); }}>PGN</button>
               </div>
               {msg && <div className="feedback info small">{msg}</div>}
             </div>

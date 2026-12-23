@@ -81,3 +81,11 @@ Status: **Version 1 fertig** (2026-12-18). Nächster Schritt: GitHub-Repository 
 - Bots spielen in der Eröffnung bevorzugt Theoriezüge (wirkt menschlicher)
 - Puzzles stammen aus einer GitHub-Kopie der Lichess-Puzzle-Datenbank (database.lichess.org war in der Cloud-Umgebung gesperrt)
 - Offen: Repository auf GitHub anlegen, GitHub Pages einschalten (Settings → Pages → Source: GitHub Actions)
+
+## Update 2026-12-23: Pirc-Drill und neues Design
+- Pirc-Verteidigung als 12. Eröffnung: 21 Varianten in Gruppen (Österreichischer Angriff, 150-Angriff, Klassisch, Läufer c4 mit Gabeltrick, Byrne, Fianchetto, Nebenzüge, andere Zugfolgen), jede mit kurzer Erklärung
+- Alle Linien mit chess.js geprüft (legal, für Schwarz in jeder Stellung genau ein Repertoirezug), Endstellungen mit Stockfish Tiefe 18 geprüft
+- Neuer Modus „Drill“: Gegner wählt zufällig eine Variante, die Variante bleibt geheim bis zum Ende, Fehler-Varianten kommen öfter (Speicher: progress.openingsMiss)
+- Videos von Chess with Akeem konnten nicht angeschaut werden (YouTube/TikTok in der Cloud gesperrt). Einzige gelesene Akeem-Info: TikTok-Beschreibung „Schwarz sollte früh ...e5 spielen oder den Springer auf e4 opfern und dann ...d5“ → Gabeltrick-Linien
+- Design: warm-dunkler Schachclub-Look, Serifenschrift für Überschriften, keine Emojis/Verläufe mehr, Figuren-Silhouetten als Icons, Mini-Bretter in Listen, Opernpartie (Morphy 1858) auf der Startseite
+- Brett: Rahmen + Figurenschatten, neue Bretter Walnuss/Ahorn/Eiche/Marmor/Oliv, Figuren Fresca (Standard), Maestro, Staunty, Gioco, California, Chessnut

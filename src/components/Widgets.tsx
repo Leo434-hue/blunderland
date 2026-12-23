@@ -1,3 +1,4 @@
+import { useSettings } from '../lib/settings';
 import { winPercent } from '../lib/engine';
 import type { ReactNode } from 'react';
 
@@ -111,10 +112,48 @@ export function NavButtons({ ply, max, setPly, extra }: { ply: number; max: numb
   );
 }
 
-export function Avatar({ emoji, color, size }: { emoji: string; color: string; size?: 'lg' }) {
+export function Avatar({ name, color, size }: { name: string; color: string; size?: 'lg' }) {
+  const words = name.replace(/[^A-Za-zÄÖÜäöüß ]/g, '').split(' ').filter(Boolean);
+  const initials = words.length > 1 ? (words[0][0] + words[words.length - 1][0]).toUpperCase() : (words[0] ?? '?').slice(0, 2);
   return (
-    <div className={'avatar' + (size ? ' ' + size : '')} style={{ background: color }}>
-      {emoji}
+    <div className={'avatar' + (size ? ' ' + size : '')} style={{ ['--av' as string]: color }}>
+      {initials}
     </div>
   );
+}
+
+/** Kleines, nicht bedienbares Brett für Listen und Vorschauen */
+export function MiniBoard({ fen, orientation = 'w', size, lastMove }: { fen: string; orientation?: 'w' | 'b'; size?: number; lastMove?: [string, string] }) {
+  const { settings } = useSettings();
+  const rows = fen.split(' ')[0].split('/');
+  const cells: { sq: string; piece?: string }[] = [];
+  rows.forEach((row, r) => {
+    let f = 0;
+    for (const ch of row) {
+      if (/\d/.test(ch)) {
+        for (let i = 0; i < Number(ch); i++) cells.push({ sq: 'abcdefgh'[f++] + (8 - r) });
+      } else {
+        cells.push({ sq: 'abcdefgh'[f++] + (8 - r), piece: (ch === ch.toUpperCase() ? 'w' : 'b') + ch.toUpperCase() });
+      }
+    }
+  });
+  const ordered = orientation === 'w' ? cells : [...cells].reverse();
+  return (
+    <div className="mini-board" style={size ? { width: size } : undefined}>
+      {ordered.map((c) => {
+        const light = ('abcdefgh'.indexOf(c.sq[0]) + Number(c.sq[1])) % 2 === 1;
+        const hl = lastMove?.includes(c.sq);
+        return (
+          <div key={c.sq} className={'msq ' + (light ? 'light' : 'dark') + (hl ? ' last' : '')}>
+            {c.piece && <img src={`pieces/${settings.pieces}/${c.piece}.svg`} alt="" draggable={false} />}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Silhouette einer Figur als Icon (färbt sich mit currentColor) */
+export function PieceIcon({ piece, size = 20 }: { piece: 'K' | 'Q' | 'R' | 'B' | 'N' | 'P'; size?: number }) {
+  return <span className="piece-icon" style={{ width: size, height: size, ['--src' as string]: `url("${new URL(`pieces/fresca/b${piece}.svg`, document.baseURI).href}")` }} />;
 }

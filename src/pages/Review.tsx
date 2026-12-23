@@ -135,12 +135,12 @@ export default function Review({ id }: { id?: string }) {
       <div className="side">
         <div className="card stack">
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <h2 style={{ margin: 0 }}>⭐ {tr('Partie-Review', 'Game review')}</h2>
-            {bot && <Avatar emoji={bot.emoji} color={bot.color} />}
+            <h2 style={{ margin: 0 }}>{tr('Partie-Review', 'Game review')}</h2>
+            {bot && <Avatar name={bot.name} color={bot.color} />}
           </div>
           <div className="muted small">
             {game.result} · {game.termination}
-            {game.opening && <> · 📖 {game.opening}</>}
+            {game.opening && <> · {game.opening}</>}
           </div>
           {progressV && (
             <div className="stack">
@@ -201,12 +201,12 @@ export default function Review({ id }: { id?: string }) {
             }}
           />
           <NavButtons ply={ply} max={fens.length - 1} setPly={setPlyS}
-            extra={<button className="btn small" onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}>🔄</button>} />
+            extra={<button className="btn small" onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}>{tr('Drehen', 'Flip')}</button>} />
           <div className="row">
             <button className="btn small" onClick={() => { handoff.set('analysis', { startFen: game.startFen, moves: game.moves, ply }); go('analysis'); }}>
-              🔍 {tr('Im Analysebrett öffnen', 'Open in analysis board')}
+              {tr('Im Analysebrett öffnen', 'Open in analysis board')}
             </button>
-            {bot && <button className="btn small" onClick={() => go('play')}>♟️ {tr('Nochmal spielen', 'Play again')}</button>}
+            {bot && <button className="btn small" onClick={() => go('play')}>{tr('Nochmal spielen', 'Play again')}</button>}
           </div>
         </div>
       </div>

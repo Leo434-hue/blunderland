@@ -31,7 +31,7 @@ export default function History() {
                 return (
                   <tr key={g.id}>
                     <td className="small">{new Date(g.date).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE', { dateStyle: 'short', timeStyle: 'short' })}</td>
-                    <td>⚪ {g.white}<br />⚫ {g.black}</td>
+                    <td>{g.white}<br />{g.black}</td>
                     <td>
                       <span className="pill" style={{ background: draw ? undefined : won ? 'var(--good)' : 'var(--bad)', color: draw ? undefined : '#fff' }}>{g.result}</span>
                       <div className="muted small">{g.termination}</div>
@@ -40,8 +40,8 @@ export default function History() {
                     <td>{Math.ceil(g.moves.length / 2)}</td>
                     <td>
                       <div className="row" style={{ flexWrap: 'nowrap' }}>
-                        <button className="btn small primary" onClick={() => go('review/' + g.id)}>⭐ Review</button>
-                        <button className="btn small ghost" title={tr('Löschen', 'Delete')} onClick={() => { games.remove(g.id); setList(games.list()); }}>🗑️</button>
+                        <button className="btn small primary" onClick={() => go('review/' + g.id)}>Review</button>
+                        <button className="btn small ghost" title={tr('Löschen', 'Delete')} onClick={() => { games.remove(g.id); setList(games.list()); }}>{tr('Löschen', 'Delete')}</button>
                       </div>
                     </td>
                   </tr>
