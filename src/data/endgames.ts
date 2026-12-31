@@ -40,6 +40,13 @@ export const ENDGAMES: Endgame[] = [
     tip: L('Die Läufer nebeneinander bilden eine Wand. Treib den König in eine Ecke – dein König muss mithelfen.', 'Bishops side by side form a wall. Drive the king into a corner – your king must help.'),
   },
   {
+    id: 'bn', goal: 'mate', maxMoves: 50,
+    name: L('Matt mit Springer und Läufer', 'Bishop and knight mate'), fen: '8/8/8/4k3/8/8/8/2B1K1N1 w - - 0 1',
+    desc: L('Das schwierigste Grundmatt: Du hast 50 Züge, danach ist es nach der 50-Züge-Regel remis.', 'The hardest basic mate: you have 50 moves, after that it is a draw by the 50-move rule.'),
+    tip: L('Erzwingen kannst du das Matt nur in einer Ecke, die die Farbe deines Läufers hat. Hier ist er schwarzfeldrig, also a1 oder h8. 1. König und Figuren ins Zentrum, den Gegner an den Rand drängen. 2. Er flieht in die falsche Ecke (a8 oder h1). Treib ihn von dort am Rand entlang in die richtige: Der Springer läuft dabei ein W (von a8 nach h8: c7–d5–e7–f5–g7), der Läufer sperrt die übrigen Fluchtfelder. 3. Dein König bleibt nah dran, das Matt gibt meist der Läufer.',
+      'You can only force mate in a corner of your bishop’s colour. Here it is a dark-squared bishop, so a1 or h8. 1. Bring king and pieces to the centre and push the enemy king to the edge. 2. It will run to the wrong corner (a8 or h1). Drive it along the edge to the right one: the knight walks a W (from a8 to h8: c7–d5–e7–f5–g7) while the bishop covers the remaining escape squares. 3. Keep your king close; the bishop usually gives mate.'),
+  },
+  {
     id: 'kpk-win', goal: 'promote',
     name: L('Bauer durchbringen', 'Promote the pawn'), fen: '4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',
     desc: L('König und Bauer gegen König. Bring den Bauern zur Dame!', 'King and pawn vs king. Make a queen!'),
