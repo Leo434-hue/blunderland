@@ -4,7 +4,8 @@ import Board, { pieceUrl } from '../components/Board';
 import { EvalBar, MoveList, NavButtons } from '../components/Widgets';
 import { Engine, formatEval, type EngineLine } from '../lib/engine';
 import { useT } from '../lib/i18n';
-import { lookupOpening } from '../lib/openings';
+import { OPENINGS } from '../data/openings';
+import { bookMoves, lookupOpening } from '../lib/openings';
 import { go, handoff } from '../lib/router';
 import { useSettings } from '../lib/settings';
 import { playMoveSound } from '../lib/sound';
@@ -50,7 +51,7 @@ function guessCastling(board: ReturnType<Chess['board']>) {
 }
 
 export default function Analysis() {
-  const { tr } = useT();
+  const { tr, txt } = useT();
   const { settings } = useSettings();
   const init = useMemo(() => handoff.take<{ startFen?: string; moves: string[]; ply: number }>('analysis'), []);
   const [startFen, setStartFen] = useState(init?.startFen ?? START);
@@ -106,6 +107,7 @@ export default function Analysis() {
       if ((ev.target as HTMLElement).tagName === 'TEXTAREA' || (ev.target as HTMLElement).tagName === 'INPUT') return;
       if (ev.key === 'ArrowLeft') setPly((p) => Math.max(0, p - 1));
       if (ev.key === 'ArrowRight') setPly((p) => Math.min(positions.length - 1, p + 1));
+      if (ev.key === 'x') setOrientation((o) => (o === 'w' ? 'b' : 'w'));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -207,6 +209,13 @@ export default function Analysis() {
   };
 
   const best = lines[0];
+  // Eröffnungsbuch: bekannte Fortsetzungen und passende Varianten aus dem Trainer
+  const book = useMemo(() => bookMoves(cur.fen), [cur.fen]);
+  const trained = useMemo(() => {
+    if (startFen !== START || ply === 0) return [];
+    const pre = moves.slice(0, ply).join(' ');
+    return OPENINGS.map((o) => ({ o, n: o.lines.filter((l) => (l.moves + ' ').startsWith(pre + ' ')).length })).filter((x) => x.n).sort((a, b) => b.n - a.n).slice(0, 4);
+  }, [startFen, moves, ply]);
 
   return (
     <div className="play-layout">
@@ -283,12 +292,29 @@ export default function Analysis() {
                 </div>
               )}
               <div className="small muted">{lookupOpening(cur.fen)?.name ?? ''}</div>
+              {book.length > 0 && (
+                <details className="book" open>
+                  <summary>{tr('Eröffnungsbuch', 'Opening book')}</summary>
+                  <div className="book-list">
+                    {book.map((b) => (
+                      <button key={b.san} onClick={() => onMove(b.from, b.to)}><b>{b.san}</b><span className="muted small">{b.name}</span></button>
+                    ))}
+                  </div>
+                </details>
+              )}
+              {trained.length > 0 && (
+                <div className="row small">
+                  <span className="muted">{tr('Trainieren:', 'Train:')}</span>
+                  {trained.map(({ o, n }) => <a key={o.id} href={'#/openings/' + o.id}>{txt(o.name)} ({n})</a>)}
+                </div>
+              )}
               <MoveList moves={moves} current={ply} onSelect={setPly} />
               <NavButtons ply={ply} max={positions.length - 1} setPly={setPly}
                 extra={<button className="btn small" onClick={() => setOrientation((o) => (o === 'w' ? 'b' : 'w'))}>{tr('Drehen', 'Flip')}</button>} />
               <div className="row">
                 <button className="btn small" onClick={() => { setEditFen(cur.fen); setEditTurn(new Chess(cur.fen).turn()); setEditing(true); setMsg(null); }}>{tr('Stellung aufbauen', 'Set up position')}</button>
                 <button className="btn small" onClick={() => { setStartFen(START); setMoves([]); setPly(0); }}>↺ {tr('Neu', 'Reset')}</button>
+                <button className="btn small" disabled={startFen !== START || !moves.length || new Chess(cur.fen).isGameOver()} onClick={() => { handoff.set('play', { moves: moves.slice(0, ply), color: orientation }); go('play'); }}>{tr('Gegen Bot spielen', 'Play against a bot')}</button>
                 <button className="btn small primary" disabled={moves.length < 2} onClick={startReview}>{tr('Partie-Review', 'Game review')}</button>
               </div>
             </div>

@@ -7,9 +7,14 @@ Kostenlose Schach-Web-App im Stil von chess.com – für mich und meine Freunde.
 - **Spielen gegen 10 Bots** – von *Wobbly Walter* (400) bis zum *King of Blunderland* (2200), dazu die Freundes-Bots **Luca** (schnell, frech, „Easy going.“) und **Leo** (grübelt lange, manchmal brillant). Mit Uhr (3|2, 5, 10, 15|10, 30 min oder ohne), Sprüchen, Revanche und Konfetti.
 - **Partie-Review wie bei chess.com** – Brillant, Starker Zug, Bester Zug, Exzellent, Gut, Theorie, Ungenauigkeit, Fehler, Patzer; Genauigkeit in %, Bewertungsgraph, bester Zug als Pfeil.
 - **Puzzles** – Tagesrätsel (für alle gleich, mit Serie) und 17 Themen (Gabel, Fesselung, Matt in 1/2/3 …) in drei Schwierigkeitsstufen.
-- **Eröffnungstrainer** – 11 Eröffnungen (5 für Weiß, 6 für Schwarz) mit Lern- und Übungsmodus.
-- **Endspiel-Training** – 9 Grundendspiele gegen Stockfish (Damen-Matt, Turm-Matt, Lucena, Philidor …).
-- **Analysebrett** – Stellung aufbauen, FEN/PGN einfügen, Stockfish mit 3 Varianten.
+- **Hilfestufen gegen Bots** – Keine, Etwas (Tipp, Zug zurücknehmen) oder Training (dazu Bewertungsbalken und Patzer-Warnung). Siege bringen Gold, Silber oder Bronze.
+- **Puzzles mit Wertung, Puzzle-Sprint** (3 oder 5 Minuten oder ohne Uhr, Schluss nach drei Fehlern) und **Koordinaten-Training**.
+- **Eröffnungstrainer** – 42 Eröffnungen (20 für Weiß, 22 für Schwarz) mit 282 Varianten, jede mit kurzer Erklärung. Suche, Filter und eigenes Repertoire. Aus jeder Variante kannst du gegen einen Bot weiterspielen.
+- **Fehler üben** – nach dem Review spielst du deine eigenen Patzer-Stellungen noch einmal.
+- **Statistik** – Ergebnisse nach Farbe, Gegner und Eröffnung, Genauigkeit, Fehler nach Partiephase, Verlauf der Puzzle-Wertung.
+- **Endspiel-Training** – 10 Grundendspiele gegen Stockfish (Damen-Matt, Turm-Matt, Springer und Läufer, Lucena, Philidor …).
+- **Analysebrett** – Stellung aufbauen, FEN/PGN einfügen, Stockfish mit 3 Varianten, Eröffnungsbuch.
+- Am Brett: Vorauszüge, eigene Pfeile und Markierungen (rechte Maustaste), Pfeiltasten zum Blättern, X zum Drehen.
 - Warmes Schachclub-Design (Dunkel als Standard, Hell umschaltbar), 9 Bretter (4 Farben, Holz, Marmor), 8 Figurensätze, Sounds, Animationen, Deutsch/Englisch.
 - Eröffnungstrainer mit Modi Lernen, Üben und Drill (Gegner wählt zufällig eine Variante, Fehler kommen öfter dran), u. a. Pirc-Verteidigung mit 21 Varianten.
 
@@ -35,6 +40,7 @@ npm run dev
 |---|---|
 | `src/pages` | Die Seiten: Spielen, Review, Puzzles, Eröffnungen, Endspiele, Analyse, Partien, Einstellungen |
 | `src/data` | Bots (inkl. Sprüche), Eröffnungsvarianten, Endspiel-Stellungen |
+| `src/data/repertoire` | Alle Eröffnungsvarianten als einfache Textdateien (Weiß und Schwarz) |
 | `src/lib` | Engine-Anbindung, Bot-Logik, Review-Bewertung, Sounds, Speicher |
 | `public/data` | Puzzles und Eröffnungsnamen (aus der Lichess-Datenbank, CC0) |
 | `scripts` | Skripte, mit denen die Puzzle- und Eröffnungsdaten erzeugt wurden |

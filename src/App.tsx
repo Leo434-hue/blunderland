@@ -12,6 +12,8 @@ import Puzzles from './pages/Puzzles';
 import Openings from './pages/Openings';
 import Endgames from './pages/Endgames';
 import History from './pages/History';
+import Stats from './pages/Stats';
+import Coords from './pages/Coords';
 import SettingsPage from './pages/Settings';
 import { PieceIcon } from './components/Widgets';
 
@@ -42,6 +44,8 @@ export default function App() {
     case 'puzzles': content = <Puzzles sub={route[1]} arg={route[2]} key={route.join('/')} />; break;
     case 'openings': content = <Openings id={route[1]} key={route[1] ?? 'list'} />; break;
     case 'endgames': content = <Endgames id={route[1]} key={route[1] ?? 'list'} />; break;
+    case 'coords': content = <Coords />; break;
+    case 'stats': content = <Stats />; break;
     case 'history': content = <History />; break;
     case 'settings': content = <SettingsPage />; break;
     default: content = <Home />;
@@ -55,7 +59,7 @@ export default function App() {
           <span>Blunderland</span>
         </a>
         {nav.map(([path, ico, label]) => (
-          <a key={path} href={'#/' + path} className={'nav-link' + (page === path ? ' active' : '')}>
+          <a key={path} href={'#/' + path} className={'nav-link' + (page === path || (page === 'coords' && path === 'puzzles') ? ' active' : '')}>
             <PieceIcon piece={ico} />
             {label}
           </a>
@@ -63,6 +67,9 @@ export default function App() {
         <div className="nav-sep" />
         <a href="#/history" className={'nav-link plain' + (page === 'history' || page === 'review' ? ' active' : '')}>
           {tr('Meine Partien', 'My games')}
+        </a>
+        <a href="#/stats" className={'nav-link plain' + (page === 'stats' ? ' active' : '')}>
+          {tr('Statistik', 'Statistics')}
         </a>
         <a href="#/settings" className={'nav-link plain' + (page === 'settings' ? ' active' : '')}>
           {tr('Einstellungen', 'Settings')}

@@ -1,3 +1,5 @@
+import { Chess } from 'chess.js';
+
 // Eröffnungsnamen aus der freien Lichess-Liste (CC0)
 let data: Record<string, [string, string]> | null = null;
 let loading: Promise<void> | null = null;
@@ -30,4 +32,16 @@ export function openingForFens(fens: string[]): { eco: string; name: string } | 
   let found = null;
   for (const f of fens) found = lookupOpening(f) ?? found;
   return found;
+}
+
+/** Züge, die in eine benannte Eröffnungsstellung führen */
+export function bookMoves(fen: string): { san: string; from: string; to: string; name: string }[] {
+  const c = new Chess(fen);
+  if (!data || c.moveNumber() > 16) return [];
+  const out = [];
+  for (const m of c.moves({ verbose: true })) {
+    const hit = lookupOpening(m.after);
+    if (hit) out.push({ san: m.san, from: m.from, to: m.to, name: hit.name });
+  }
+  return out;
 }

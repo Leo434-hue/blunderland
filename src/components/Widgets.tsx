@@ -1,3 +1,4 @@
+import { useT } from '../lib/i18n';
 import { useSettings } from '../lib/settings';
 import { winPercent } from '../lib/engine';
 import type { ReactNode } from 'react';
@@ -57,7 +58,7 @@ export function EvalGraph({
       {marks.map((m) => (
         <circle key={m.i} cx={pts[m.i]?.[0]} cy={pts[m.i]?.[1]} r="4" fill={m.color} />
       ))}
-      <line x1={(current / n) * w} x2={(current / n) * w} y1="0" y2={h} stroke="#8e75ff" strokeWidth="2" />
+      <line x1={(current / n) * w} x2={(current / n) * w} y1="0" y2={h} stroke="var(--accent)" strokeWidth="2" />
     </svg>
   );
 }
@@ -110,6 +111,13 @@ export function NavButtons({ ply, max, setPly, extra }: { ply: number; max: numb
       {extra}
     </div>
   );
+}
+
+/** Medaille für einen Sieg: 3 = Gold, 2 = Silber, 1 = Bronze */
+export function Medal({ level }: { level: 1 | 2 | 3 }) {
+  const { tr } = useT();
+  const name = level === 3 ? 'Gold' : level === 2 ? tr('Silber', 'Silver') : 'Bronze';
+  return <span className={'medal m' + level} title={name} role="img" aria-label={name}>{level === 3 ? '1' : level === 2 ? '2' : '3'}</span>;
 }
 
 export function Avatar({ name, color, size }: { name: string; color: string; size?: 'lg' }) {

@@ -1,6 +1,7 @@
 import { BOTS } from '../data/bots';
 import { Chess } from 'chess.js';
 import { Avatar, MiniBoard, PieceIcon } from '../components/Widgets';
+import { LINE_COUNT, OPENINGS } from '../data/openings';
 import { useT } from '../lib/i18n';
 import { go } from '../lib/router';
 import { games, progress } from '../lib/storage';
@@ -24,8 +25,8 @@ export default function Home() {
   const tiles: [string, 'K' | 'Q' | 'R' | 'B' | 'N' | 'P', string, string][] = [
     ['play', 'P', tr('Spielen', 'Play'), tr('Gegen 10 Bots, von Wobbly Walter bis zum King of Blunderland', 'Against 10 bots, from Wobbly Walter to the King of Blunderland')],
     ['puzzles/daily', 'N', tr('Tagesrätsel', 'Daily puzzle'), dailyDone ? tr('Heute schon gelöst', 'Already solved today') : tr('Ein neues Rätsel wartet', 'A new puzzle is waiting')],
-    ['puzzles', 'N', tr('Puzzles nach Thema', 'Puzzles by theme'), tr('Gabel, Fesselung, Matt in 2 …', 'Fork, pin, mate in 2 …')],
-    ['openings', 'B', tr('Eröffnungstrainer', 'Opening trainer'), tr('12 Eröffnungen, neu: Pirc-Verteidigung mit Drill', '12 openings, new: Pirc Defence with drill')],
+    ['puzzles', 'N', tr('Puzzles', 'Puzzles'), tr('Mit Wertung, als Sprint oder nach Thema', 'Rated, as a sprint or by theme')],
+    ['openings', 'B', tr('Eröffnungstrainer', 'Opening trainer'), tr(`${OPENINGS.length} Eröffnungen mit ${LINE_COUNT} Varianten für Weiß und Schwarz`, `${OPENINGS.length} openings with ${LINE_COUNT} lines for White and Black`)],
     ['endgames', 'R', tr('Endspiel-Training', 'Endgame training'), tr('Grundendspiele gegen Stockfish', 'Basic endgames against Stockfish')],
     ['analysis', 'Q', tr('Analysebrett', 'Analysis board'), tr('Stellung aufbauen oder PGN einfügen', 'Set up a position or paste a PGN')],
   ];

@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+import { Chess, type Square } from 'chess.js';
 import { useEffect, useMemo, useState } from 'react';
 import Board, { type Arrow } from '../components/Board';
 import { EvalBar, EvalGraph, MoveList, NavButtons, Avatar } from '../components/Widgets';
@@ -9,6 +9,7 @@ import { CLS_INFO, CLS_ORDER, reviewGame, type GameReview, type MoveReview } fro
 import { go, handoff } from '../lib/router';
 import { playMoveSound } from '../lib/sound';
 import { games } from '../lib/storage';
+import Retry, { mistakePlies } from './Retry';
 
 export default function Review({ id }: { id?: string }) {
   const { tr, lang } = useT();
@@ -16,6 +17,7 @@ export default function Review({ id }: { id?: string }) {
   const [review, setReview] = useState<GameReview | null>(() => (game?.review as GameReview) ?? null);
   const [progressV, setProgress] = useState<[number, number] | null>(null);
   const [ply, setPly] = useState(0);
+  const [retry, setRetry] = useState(false);
   const [orientation, setOrientation] = useState<'w' | 'b'>(game?.playerColor ?? 'w');
 
   const fens = useMemo(() => {
@@ -50,6 +52,7 @@ export default function Review({ id }: { id?: string }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') setPly((p) => Math.max(0, p - 1));
       if (e.key === 'ArrowRight') setPly((p) => Math.min(fens.length - 1, p + 1));
+      if (e.key === 'x') setOrientation((o) => (o === 'w' ? 'b' : 'w'));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -63,6 +66,9 @@ export default function Review({ id }: { id?: string }) {
       </div>
     );
   }
+
+  if (retry && review) return <Retry game={game} review={review} fens={fens} onExit={() => setRetry(false)} />;
+  const mistakes = review ? mistakePlies(game, review).length : 0;
 
   const setPlyS = (p: number) => {
     if (p === ply + 1 && game.moves[p - 1]) playMoveSound(game.moves[p - 1]);
@@ -93,6 +99,26 @@ export default function Review({ id }: { id?: string }) {
   const cw = counts('w');
   const cb = counts('b');
 
+  /** Warum war der Zug schlecht? Beste Antwort des Gegners und verpasste Chance in Worten */
+  const why = () => {
+    if (!mv || !review || !['inaccuracy', 'mistake', 'blunder'].includes(mv.cls)) return '';
+    const name = (t: string) => ({ p: tr('einen Bauern', 'a pawn'), n: tr('einen Springer', 'a knight'), b: tr('einen Läufer', 'a bishop'), r: tr('einen Turm', 'a rook'), q: tr('die Dame', 'the queen') })[t] ?? '';
+    const mateFor = (m: number | null) => (m === null || m === 0 ? null : (m > 0) === (mv.color === 'w') ? 'me' : 'opp');
+    let s = '';
+    const missed = mv.bestUci && new Chess(fens[ply - 1].fen).get(mv.bestUci.slice(2, 4) as Square);
+    const before = ply > 1 ? review.moves[ply - 2].mateAfter : null;
+    if (mateFor(before) === 'me' && mateFor(mv.mateAfter) !== 'me') s += tr(` Hier gab es ein Matt in ${Math.abs(before!)}.`, ` There was a mate in ${Math.abs(before!)}.`);
+    else if (missed) s += tr(` Das hätte ${name(missed.type)} geschlagen.`, ` It would have captured ${name(missed.type)}.`);
+    if (mateFor(mv.mateAfter) === 'opp') return s + tr(` Jetzt droht Matt in ${Math.abs(mv.mateAfter!)}.`, ` Now mate in ${Math.abs(mv.mateAfter!)} is coming.`);
+    const reply = review.moves[ply];
+    if (reply?.bestUci && reply.bestSan) {
+      const hit = new Chess(cur.fen).get(reply.bestUci.slice(2, 4) as Square);
+      s += hit ? tr(` Die stärkste Antwort ist ${reply.bestSan} und schlägt ${name(hit.type)}.`, ` The strongest reply is ${reply.bestSan}, capturing ${name(hit.type)}.`)
+        : tr(` Die stärkste Antwort ist ${reply.bestSan}.`, ` The strongest reply is ${reply.bestSan}.`);
+    }
+    return s;
+  };
+
   const coach = () => {
     if (!review) return null;
     if (!mv) return tr('Startstellung. Klicke auf einen Zug oder nutze die Pfeiltasten.', 'Starting position. Click a move or use the arrow keys.');
@@ -100,7 +126,7 @@ export default function Review({ id }: { id?: string }) {
     const label = lang === 'en' ? info.en : info.de;
     let extra = '';
     if (['inaccuracy', 'mistake', 'blunder'].includes(mv.cls) && mv.bestSan)
-      extra = tr(` Besser war ${mv.bestSan}.`, ` ${mv.bestSan} was better.`);
+      extra = tr(` Besser war ${mv.bestSan}.`, ` ${mv.bestSan} was better.`) + why();
     else if (mv.cls === 'good' || mv.cls === 'excellent') extra = mv.bestSan ? tr(` Bester Zug: ${mv.bestSan}.`, ` Best was ${mv.bestSan}.`) : '';
     else if (mv.cls === 'brilliant') extra = tr(' Ein starkes Opfer!', ' A strong sacrifice!');
     else if (mv.cls === 'great') extra = tr(' Der einzige gute Zug in dieser Stellung.', ' The only good move in this position.');
@@ -142,6 +168,9 @@ export default function Review({ id }: { id?: string }) {
             {game.result} · {game.termination}
             {game.opening && <> · {game.opening}</>}
           </div>
+          {mistakes > 0 && (
+            <button className="btn primary" onClick={() => setRetry(true)}>{tr(`Fehler üben (${mistakes})`, `Learn from mistakes (${mistakes})`)}</button>
+          )}
           {progressV && (
             <div className="stack">
               <div className="row"><span className="spinner" /> {tr('Stockfish analysiert die Partie…', 'Stockfish is analysing the game…')} {progressV[0]}/{progressV[1]}</div>

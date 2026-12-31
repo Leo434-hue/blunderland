@@ -48,12 +48,36 @@ export function dailyKey(d = new Date()) {
 type Level = 'easy' | 'medium' | 'hard';
 const LEVELS: Record<Level, [number, number]> = { easy: [0, 1100], medium: [1100, 1500], hard: [1500, 9999] };
 
+/** Eigene Puzzle-Wertung (Elo wie beim Schach: Puzzle = Gegner) */
+export interface PuzzleRating {
+  rating: number;
+  n: number;
+  /** Verlauf der letzten 200 Werte */
+  history: number[];
+}
+export const getPuzzleRating = () => progress.get<PuzzleRating>('puzzleRating', { rating: 800, n: 0, history: [800] });
+
+function ratePuzzle(puzzle: number, solved: boolean) {
+  const r = getPuzzleRating();
+  const expected = 1 / (1 + 10 ** ((puzzle - r.rating) / 400));
+  const k = r.n < 20 ? 40 : 20; // am Anfang schneller einpendeln
+  const rating = Math.max(400, Math.round(r.rating + k * ((solved ? 1 : 0) - expected)));
+  const next = { rating, n: r.n + 1, history: [...r.history, rating].slice(-200) };
+  progress.set('puzzleRating', next);
+  return { ...next, diff: rating - r.rating };
+}
+
+export type RushMode = '3' | '5' | 'survival';
+export const getRushBest = () => progress.get<Partial<Record<RushMode, number>>>('rushBest', {});
+
 export default function Puzzles({ sub, arg }: { sub?: string; arg?: string }) {
   const [data, setData] = useState<PuzzleData | null>(null);
   useEffect(() => {
     void loadPuzzles().then(setData);
   }, []);
   if (!data) return <div className="row"><span className="spinner" /> …</div>;
+  if (sub === 'rated') return <Rated data={data} />;
+  if (sub === 'rush') return <Rush data={data} />;
   if (sub === 'daily') return <Daily data={data} />;
   if (sub === 'theme' && arg && data.themes[arg]) return <ThemeTrainer data={data} theme={arg} />;
   return <Overview data={data} />;
@@ -82,6 +106,23 @@ function Overview({ data }: { data: PuzzleData }) {
           <div className="muted small">{tr('Tage in Folge', 'day streak')}</div>
         </div>
       </button>
+      <div className="grid cols-3">
+        <button className="card tile stack" style={{ gap: 6 }} onClick={() => go('puzzles/rated')}>
+          <h3 style={{ margin: 0 }}>{tr('Mit Wertung', 'Rated')}</h3>
+          <div className="big-number">{getPuzzleRating().rating}</div>
+          <div className="muted small">{tr('Puzzles passend zu deiner Stärke, die Wertung steigt und fällt mit.', 'Puzzles that match your strength; your rating moves with you.')}</div>
+        </button>
+        <button className="card tile stack" style={{ gap: 6 }} onClick={() => go('puzzles/rush')}>
+          <h3 style={{ margin: 0 }}>{tr('Puzzle-Sprint', 'Puzzle sprint')}</h3>
+          <div className="big-number">{Math.max(0, ...Object.values(getRushBest()))}</div>
+          <div className="muted small">{tr('Rekord. Löse so viele wie möglich, beim dritten Fehler ist Schluss.', 'Best score. Solve as many as you can; three misses end the run.')}</div>
+        </button>
+        <button className="card tile stack" style={{ gap: 6 }} onClick={() => go('coords')}>
+          <h3 style={{ margin: 0 }}>{tr('Koordinaten', 'Coordinates')}</h3>
+          <div className="big-number">{progress.get('coordsBest', 0)}</div>
+          <div className="muted small">{tr('Rekord. Finde in 30 Sekunden so viele Felder wie möglich.', 'Best score. Find as many squares as you can in 30 seconds.')}</div>
+        </button>
+      </div>
       <h2>{tr('Nach Thema üben', 'Practise by theme')}</h2>
       <div className="grid cols-4">
         {Object.entries(THEMES).map(([key, th]) => {
@@ -136,6 +177,180 @@ function Daily({ data }: { data: PuzzleData }) {
         </div>
       }
     />
+  );
+}
+
+function Rated({ data }: { data: PuzzleData }) {
+  const { tr } = useT();
+  const [rating, setRating] = useState(getPuzzleRating);
+  const [diff, setDiff] = useState<number | null>(null);
+  const [n, setN] = useState(0);
+  const counted = useRef(false);
+  const pick = () => {
+    const solved = progress.get<Record<string, boolean>>('puzzlesSolved', {});
+    const target = getPuzzleRating().rating;
+    const open = data.puzzles.filter((p) => !solved[p[0]]);
+    const pool = [...(open.length > 20 ? open : data.puzzles)].sort((a, b) => Math.abs(a[3] - target) - Math.abs(b[3] - target)).slice(0, 40);
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+  const [puzzle, setPuzzle] = useState<RawPuzzle>(pick);
+  const count = (ok: boolean) => {
+    if (counted.current) return;
+    counted.current = true;
+    const r = ratePuzzle(puzzle[3], ok);
+    setRating(r);
+    setDiff(r.diff);
+  };
+  return (
+    <PuzzleSolver
+      key={puzzle[0] + n}
+      puzzle={puzzle}
+      title={tr('Puzzles mit Wertung', 'Rated puzzles')}
+      subtitle={tr('Es zählt der erste Versuch. Tipp oder Lösung gilt als nicht gelöst.', 'Only the first try counts. A hint or the solution counts as a miss.')}
+      onSolved={(first) => {
+        const s = progress.get<Record<string, boolean>>('puzzlesSolved', {});
+        s[puzzle[0]] = true;
+        progress.set('puzzlesSolved', s);
+        count(first);
+      }}
+      onFailed={() => count(false)}
+      onNext={() => {
+        counted.current = false;
+        setDiff(null);
+        setPuzzle(pick());
+        setN((x) => x + 1);
+      }}
+      footer={
+        <div className="card stack">
+          <div className="score-row">
+            <div>
+              <div className="muted small">{tr('Deine Wertung', 'Your rating')}</div>
+              <div className="big-number">{rating.rating}</div>
+            </div>
+            {diff !== null && <b>{diff >= 0 ? '+' : '−'}{Math.abs(diff)}</b>}
+            <span className="muted small">{tr(`${rating.n} Puzzles gewertet`, `${rating.n} puzzles rated`)}</span>
+          </div>
+          <button className="btn small" style={{ alignSelf: 'flex-start' }} onClick={() => go('puzzles')}>← {tr('Alle Puzzles', 'All puzzles')}</button>
+        </div>
+      }
+    />
+  );
+}
+
+function Rush({ data }: { data: PuzzleData }) {
+  const { tr } = useT();
+  const [mode, setMode] = useState<RushMode>(() => progress.get<RushMode>('rushMode', '3'));
+  const [phase, setPhase] = useState<'ready' | 'run' | 'over'>('ready');
+  const [score, setScore] = useState(0);
+  const [misses, setMisses] = useState(0);
+  const [n, setN] = useState(0);
+  const [endAt, setEndAt] = useState(0);
+  const [now, setNow] = useState(Date.now());
+  const [puzzle, setPuzzle] = useState<RawPuzzle | null>(null);
+  const [record, setRecord] = useState(false);
+  const used = useRef(new Set<string>());
+  const best = getRushBest();
+
+  const pick = (i: number) => {
+    // startet leicht und wird mit jedem Puzzle schwerer
+    const target = Math.min(2050, 600 + i * 45);
+    const pool = data.puzzles.filter((p) => !used.current.has(p[0])).sort((a, b) => Math.abs(a[3] - target) - Math.abs(b[3] - target)).slice(0, 25);
+    const p = pool[Math.floor(Math.random() * pool.length)];
+    used.current.add(p[0]);
+    return p;
+  };
+  const start = () => {
+    used.current = new Set();
+    progress.set('rushMode', mode);
+    setScore(0);
+    setMisses(0);
+    setN(0);
+    setRecord(false);
+    setPuzzle(pick(0));
+    setNow(Date.now());
+    setEndAt(mode === 'survival' ? 0 : Date.now() + Number(mode) * 60000);
+    setPhase('run');
+  };
+  const over = (final: number) => {
+    setPhase('over');
+    play('end');
+    const b = getRushBest();
+    if (final > (b[mode] ?? 0)) {
+      progress.set('rushBest', { ...b, [mode]: final });
+      setRecord(true);
+    }
+  };
+  useEffect(() => {
+    if (phase !== 'run' || !endAt) return;
+    const t = setInterval(() => setNow(Date.now()), 200);
+    return () => clearInterval(t);
+  }, [phase, endAt]);
+  useEffect(() => {
+    if (phase === 'run' && endAt && now >= endAt) over(score);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now]);
+
+  const next = (ok: boolean) => {
+    if (phase !== 'run') return;
+    const s = score + (ok ? 1 : 0);
+    const m = misses + (ok ? 0 : 1);
+    setScore(s);
+    setMisses(m);
+    if (m >= 3) return over(s);
+    setPuzzle(pick(n + 1));
+    setN(n + 1);
+  };
+
+  const left = Math.max(0, Math.ceil((endAt - now) / 1000));
+  const label = (m: RushMode) => (m === 'survival' ? tr('Ohne Uhr', 'No clock') : tr(`${m} Minuten`, `${m} minutes`));
+  const panel = (
+    <div className="card stack">
+      <div className="score-row">
+        <div>
+          <div className="muted small">{tr('Gelöst', 'Solved')}</div>
+          <div className="big-number">{score}</div>
+        </div>
+        {phase === 'run' && endAt > 0 && (
+          <div>
+            <div className="muted small">{tr('Zeit', 'Time')}</div>
+            <div className="big-number">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</div>
+          </div>
+        )}
+        <div>
+          <div className="muted small">{tr('Fehler', 'Misses')}</div>
+          <span className="strikes" aria-label={`${misses}/3`}>{[0, 1, 2].map((i) => <i key={i} className={i < misses ? 'on' : ''} />)}</span>
+        </div>
+      </div>
+      {phase === 'run' && <button className="btn small" style={{ alignSelf: 'flex-start' }} onClick={() => over(score)}>{tr('Beenden', 'Stop')}</button>}
+    </div>
+  );
+
+  if (phase === 'run' && puzzle)
+    return <PuzzleSolver key={puzzle[0] + n} rush puzzle={puzzle} title={tr('Puzzle-Sprint', 'Puzzle sprint')} onSolved={() => next(true)} onFailed={() => next(false)} footer={panel} />;
+
+  return (
+    <div className="stack" style={{ gap: 18, maxWidth: 560 }}>
+      <h1>{tr('Puzzle-Sprint', 'Puzzle sprint')}</h1>
+      {phase === 'over' && (
+        <div className="result-banner">
+          <h2>{tr(`${score} gelöst`, `${score} solved`)}</h2>
+          <div>{record ? tr('Neuer Rekord!', 'New record!') : tr(`Dein Rekord: ${best[mode] ?? 0}`, `Your best: ${best[mode] ?? 0}`)}</div>
+        </div>
+      )}
+      <div className="card stack">
+        <p style={{ margin: 0 }}>{tr('Die Puzzles fangen leicht an und werden schwerer. Ein falscher Zug zählt als Fehler, nach drei Fehlern ist Schluss.', 'Puzzles start easy and get harder. One wrong move is a miss; three misses end the run.')}</p>
+        <div className="seg" style={{ alignSelf: 'flex-start' }}>
+          {(['3', '5', 'survival'] as RushMode[]).map((m) => (
+            <button key={m} className={mode === m ? 'on' : ''} onClick={() => { setMode(m); setPhase('ready'); }}>{label(m)}</button>
+          ))}
+        </div>
+        <div className="muted small">{tr(`Rekord in diesem Modus: ${best[mode] ?? 0}`, `Best in this mode: ${best[mode] ?? 0}`)}</div>
+        <div className="row">
+          <button className="btn primary big" onClick={start}>{phase === 'over' ? tr('Nochmal', 'Again') : tr('Los', 'Go')}</button>
+          <button className="btn big" onClick={() => go('puzzles')}>{tr('Alle Puzzles', 'All puzzles')}</button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -201,6 +416,7 @@ function PuzzleSolver({
   onFailed,
   onNext,
   footer,
+  rush = false,
 }: {
   puzzle: RawPuzzle;
   title: string;
@@ -209,6 +425,8 @@ function PuzzleSolver({
   onFailed?: () => void;
   onNext?: () => void;
   footer?: React.ReactNode;
+  /** Sprint: kein Tipp, ein Fehler beendet das Puzzle, danach geht es sofort weiter */
+  rush?: boolean;
 }) {
   const { tr, txt } = useT();
   const { settings } = useSettings();
@@ -235,7 +453,7 @@ function PuzzleSolver({
     const t = setTimeout(() => {
       apply(solution[0]);
       setStep(1);
-    }, 700);
+    }, rush ? 350 : 700);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -243,6 +461,10 @@ function PuzzleSolver({
   const solved = () => {
     setState('solved');
     play('correct');
+    if (rush) {
+      setTimeout(() => onSolved(true), 300);
+      return;
+    }
     onSolved(!failed);
     if (!failed && settings.animations) confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
   };
@@ -269,11 +491,16 @@ function PuzzleSolver({
         solved();
       } else {
         setStep(next + 1);
-        setTimeout(() => apply(solution[next]), 450);
+        setTimeout(() => apply(solution[next]), rush ? 250 : 450);
       }
       return true;
     }
     play('wrong');
+    if (rush) {
+      setState('shown');
+      setTimeout(() => onFailed?.(), 500);
+      return false;
+    }
     setState('wrong');
     if (!failed) onFailed?.();
     setFailed(true);
@@ -281,9 +508,9 @@ function PuzzleSolver({
   };
 
   const showSolution = () => {
+    if (!failed) onFailed?.();
     setFailed(true);
     setState('shown');
-    onFailed?.();
     let i = step;
     const run = () => {
       if (i >= solution.length) return;
@@ -315,16 +542,16 @@ function PuzzleSolver({
           {state === 'wrong' && <div className="feedback bad">{tr('Das ist nicht der Zug. Versuch’s nochmal!', 'That’s not it. Try again!')}</div>}
           {state === 'playing' && step > 1 && <div className="feedback ok">{tr('Richtig! Weiter so …', 'Correct! Keep going …')}</div>}
           {state === 'solved' && <div className="feedback ok">{failed ? tr('Gelöst (mit Hilfe).', 'Solved (with help).') : tr('Super, gelöst!', 'Great, solved!')}</div>}
-          {state === 'shown' && <div className="feedback info">{tr('So geht die Lösung.', 'Here is the solution.')}</div>}
+          {state === 'shown' && (rush ? <div className="feedback bad">{tr('Falsch.', 'Wrong.')}</div> : <div className="feedback info">{tr('So geht die Lösung.', 'Here is the solution.')}</div>)}
           {(state === 'solved' || state === 'shown') && (
             <div className="muted small">
               {tr('Schwierigkeit', 'Rating')}: {rating} · {themes.map((t) => (THEMES[t] ? txt(THEMES[t].t) : t)).join(', ')}
             </div>
           )}
           <div className="row">
-            {state !== 'solved' && state !== 'shown' && (
+            {!rush && state !== 'solved' && state !== 'shown' && (
               <>
-                <button className="btn small" onClick={() => { setHint(true); setFailed(true); }}>{tr('Tipp', 'Hint')}</button>
+                <button className="btn small" onClick={() => { setHint(true); if (!failed) onFailed?.(); setFailed(true); }}>{tr('Tipp', 'Hint')}</button>
                 <button className="btn small" onClick={showSolution}>{tr('Lösung zeigen', 'Show solution')}</button>
               </>
             )}

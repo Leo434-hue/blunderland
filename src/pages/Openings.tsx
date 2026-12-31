@@ -2,10 +2,10 @@ import { Chess } from 'chess.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Board, { type Arrow } from '../components/Board';
 import { MiniBoard, MoveList } from '../components/Widgets';
-import { OPENINGS, type Opening } from '../data/openings';
+import { LINE_COUNT, OPENINGS, type Opening } from '../data/openings';
 import { useT } from '../lib/i18n';
 import { lookupOpening, openingForFens } from '../lib/openings';
-import { go } from '../lib/router';
+import { go, handoff } from '../lib/router';
 import { play, playMoveSound } from '../lib/sound';
 import { progress } from '../lib/storage';
 
@@ -35,27 +35,55 @@ function Pips({ n }: { n: number }) {
   );
 }
 
+type SideFilter = 'all' | 'w' | 'b';
+
 function List() {
   const { tr, txt } = useT();
   const scores = progress.get<Scores>('openings', {});
-  const group = (side: 'w' | 'b') => (
-    <div className="opening-grid">
-      {OPENINGS.filter((o) => o.side === side).map((o) => {
-        const mastered = o.lines.filter((_, i) => (scores[`${o.id}:${i}`] ?? 0) >= MASTER).length;
-        return (
-          <button key={o.id} className="card tile opening-card" onClick={() => go('openings/' + o.id)}>
-            <MiniBoard fen={previewFen(o)} orientation={o.side} />
-            <div className="stack" style={{ gap: 6, minWidth: 0 }}>
-              <h3 style={{ margin: 0 }}>{txt(o.name)}</h3>
-              <div className="muted small">{txt(o.desc)}</div>
-              <div className="progress"><div style={{ width: `${(mastered / o.lines.length) * 100}%` }} /></div>
-              <div className="muted small">{tr(`${mastered} von ${o.lines.length} Varianten sitzen`, `${mastered} of ${o.lines.length} lines mastered`)}</div>
-            </div>
-          </button>
-        );
-      })}
-    </div>
-  );
+  const [favs, setFavs] = useState<string[]>(() => progress.get('openingFavs', ['pirc']));
+  const [side, setSide] = useState<SideFilter>(() => progress.get<SideFilter>('openingSide', 'all'));
+  const [q, setQ] = useState('');
+
+  const toggleFav = (id: string) => {
+    const f = favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id];
+    progress.set('openingFavs', f);
+    setFavs(f);
+  };
+  const needle = q.trim().toLowerCase();
+  const matches = (o: Opening) =>
+    (side === 'all' || o.side === side) &&
+    (!needle || [o.name, o.desc, ...o.lines.map((l) => l.name)].some((t) => t.de.toLowerCase().includes(needle) || t.en.toLowerCase().includes(needle)));
+
+  const card = (o: Opening) => {
+    const mastered = o.lines.filter((_, i) => (scores[`${o.id}:${i}`] ?? 0) >= MASTER).length;
+    const fav = favs.includes(o.id);
+    return (
+      <div key={o.id} className="opening-cell">
+        <button className="card tile opening-card" onClick={() => go('openings/' + o.id)}>
+          <MiniBoard fen={previewFen(o)} orientation={o.side} />
+          <div className="stack" style={{ gap: 6, minWidth: 0 }}>
+            <h3 style={{ margin: 0, paddingRight: 26 }}>{txt(o.name)}</h3>
+            <div className="muted small">{txt(o.desc)}</div>
+            <div className="progress"><div style={{ width: `${(mastered / o.lines.length) * 100}%` }} /></div>
+            <div className="muted small">{tr(`${mastered} von ${o.lines.length} Varianten sitzen`, `${mastered} of ${o.lines.length} lines mastered`)}</div>
+          </div>
+        </button>
+        <button className={'fav' + (fav ? ' on' : '')} aria-pressed={fav} onClick={() => toggleFav(o.id)}
+          title={fav ? tr('Aus meinem Repertoire entfernen', 'Remove from my repertoire') : tr('Zu meinem Repertoire', 'Add to my repertoire')}>★</button>
+      </div>
+    );
+  };
+
+  const shown = OPENINGS.filter(matches);
+  const sections: [string, Opening[]][] = [
+    [tr('Mein Repertoire', 'My repertoire'), shown.filter((o) => favs.includes(o.id))],
+    [tr('Weiß: 1.e4', 'White: 1.e4'), shown.filter((o) => o.side === 'w' && o.cat === 'e4')],
+    [tr('Weiß: 1.d4', 'White: 1.d4'), shown.filter((o) => o.side === 'w' && o.cat === 'd4')],
+    [tr('Weiß: andere erste Züge', 'White: other first moves'), shown.filter((o) => o.side === 'w' && o.cat === 'other')],
+    [tr('Schwarz gegen 1.e4', 'Black against 1.e4'), shown.filter((o) => o.side === 'b' && o.cat === 'e4')],
+    [tr('Schwarz gegen 1.d4 und andere', 'Black against 1.d4 and others'), shown.filter((o) => o.side === 'b' && o.cat !== 'e4')],
+  ];
+
   return (
     <div className="stack" style={{ gap: 18 }}>
       <h1>{tr('Eröffnungstrainer', 'Opening trainer')}</h1>
@@ -63,10 +91,24 @@ function List() {
         {tr('Lernen: Ein Pfeil zeigt dir den Zug. Üben: Du spielst eine Variante aus dem Gedächtnis. Drill: Der Gegner wählt zufällig eine Variante, und du musst richtig antworten. Varianten, bei denen du Fehler machst, kommen öfter dran.',
           'Learn: an arrow shows the move. Practice: play one line from memory. Drill: the opponent picks a random line and you must answer correctly. Lines you get wrong come up more often.')}
       </p>
-      <h2 className="section-title">{tr('Als Weiß', 'As White')}</h2>
-      {group('w')}
-      <h2 className="section-title">{tr('Als Schwarz', 'As Black')}</h2>
-      {group('b')}
+      <div className="row">
+        <div className="seg">
+          {(['all', 'w', 'b'] as SideFilter[]).map((v) => (
+            <button key={v} className={side === v ? 'on' : ''} onClick={() => { setSide(v); progress.set('openingSide', v); }}>
+              {v === 'all' ? tr('Alle', 'All') : v === 'w' ? tr('Als Weiß', 'As White') : tr('Als Schwarz', 'As Black')}
+            </button>
+          ))}
+        </div>
+        <input type="text" className="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Eröffnung oder Variante suchen', 'Search opening or line')} />
+        <span className="muted small">{tr(`${OPENINGS.length} Eröffnungen, ${LINE_COUNT} Varianten`, `${OPENINGS.length} openings, ${LINE_COUNT} lines`)}</span>
+      </div>
+      {shown.length === 0 && <div className="muted">{tr('Nichts gefunden.', 'Nothing found.')}</div>}
+      {sections.filter(([, list]) => list.length).map(([title, list]) => (
+        <section key={title} className="stack" style={{ gap: 10 }}>
+          <h2 className="section-title">{title}</h2>
+          <div className="opening-grid">{list.map(card)}</div>
+        </section>
+      ))}
     </div>
   );
 }
@@ -105,9 +147,14 @@ function Trainer({ op }: { op: Opening }) {
   const [showHint, setShowHint] = useState(false);
   const [done, setDone] = useState(false);
   const key = `${op.id}:${lineIdx}`;
+  const keepBoard = useRef(false); // Wechsel der Variante mitten im Drill, ohne neu zu starten
   const hidden = mode === 'drill' && !done; // im Drill bleibt die Variante geheim
 
   useEffect(() => {
+    if (keepBoard.current) {
+      keepBoard.current = false;
+      return;
+    }
     chess.current = new Chess();
     setFen(chess.current.fen());
     setFens([chess.current.fen()]);
@@ -172,17 +219,20 @@ function Trainer({ op }: { op: Opening }) {
 
   // Gegnerzüge automatisch spielen
   useEffect(() => {
-    if (done || ply >= line.length) return;
+    if (done) return;
+    if (ply >= line.length) {
+      if (ply > 0) complete();
+      return;
+    }
     if (chess.current.turn() === op.side) return;
     const t = setTimeout(() => {
       applySan(line[ply]);
       const next = ply + 1;
       setPly(next);
-      if (next >= line.length) complete();
     }, ply === 0 ? 600 : 450);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ply, done, fen]);
+  }, [ply, done, fen, lineIdx]);
 
   const onMove = (from: string, to: string, promotion?: string) => {
     if (done || ply >= line.length || chess.current.turn() !== op.side) return false;
@@ -197,10 +247,27 @@ function Trainer({ op }: { op: Opening }) {
       applySan(r.san);
       setShowHint(false);
       setFeedback({ kind: 'ok', text: tr(`${r.san} – richtig.`, `${r.san} – correct.`) });
-      const next = ply + 1;
-      setPly(next);
-      if (next >= line.length) complete();
+      setPly(ply + 1);
       return true;
+    }
+    // Der Zug gehört zu einer anderen Variante dieser Eröffnung
+    const other = op.lines.findIndex((l) => {
+      const mv = l.moves.split(' ');
+      return mv[ply] === r.san && line.slice(0, ply).every((m, i) => m === mv[i]);
+    });
+    if (other >= 0 && mode === 'drill') {
+      keepBoard.current = true;
+      setLineIdx(other);
+      applySan(r.san);
+      setShowHint(false);
+      setFeedback({ kind: 'ok', text: tr(`${r.san} – auch ein Repertoirezug. Es geht mit dieser Variante weiter.`, `${r.san} – also a repertoire move. We continue with that line.`) });
+      setPly(ply + 1);
+      return true;
+    }
+    if (other >= 0) {
+      setShowHint(true);
+      setFeedback({ kind: 'info', text: tr(`${r.san} ist auch gut und gehört zu „${txt(op.lines[other].name)}“. In dieser Variante spielst du ${line[ply]}.`, `${r.san} is fine too and belongs to “${txt(op.lines[other].name)}”. In this line you play ${line[ply]}.`) });
+      return false;
     }
     play('wrong');
     setMistakes((m) => m + 1);
@@ -223,8 +290,8 @@ function Trainer({ op }: { op: Opening }) {
     const g: { title: string | null; items: number[] }[] = [];
     op.lines.forEach((l, i) => {
       const title = l.group ? txt(l.group) : null;
-      const last = g[g.length - 1];
-      if (last && last.title === title) last.items.push(i);
+      const same = g.find((x) => x.title === title);
+      if (same) same.items.push(i);
       else g.push({ title, items: [i] });
     });
     return g;
@@ -278,6 +345,12 @@ function Trainer({ op }: { op: Opening }) {
                 {done && lineIdx < op.lines.length - 1 && (
                   <button className="btn small primary" onClick={() => setLineIdx(lineIdx + 1)}>{tr('Nächste Variante', 'Next line')}</button>
                 )}
+              </>
+            )}
+            {done && (
+              <>
+                <button className="btn small" onClick={() => { handoff.set('play', { moves: line, color: op.side }); go('play'); }}>{tr('Gegen Bot weiterspielen', 'Play on against a bot')}</button>
+                <button className="btn small" onClick={() => { handoff.set('analysis', { moves: line, ply: line.length }); go('analysis'); }}>{tr('Analysieren', 'Analyse')}</button>
               </>
             )}
           </div>

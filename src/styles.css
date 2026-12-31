@@ -277,3 +277,57 @@ table.list tr:hover td { background: var(--panel-2); }
 .swatch-img { width: 100%; aspect-ratio: 1; border-radius: 3px; background-size: 200%; background-position: center; }
 .swatch-pieces { width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--sq-light); border-radius: 3px; }
 .swatch-pieces img { width: 100%; }
+
+/* Eröffnungsliste */
+.opening-cell { position: relative; display: grid; }
+.fav { position: absolute; top: 10px; right: 10px; border: 0; background: transparent; cursor: pointer; font-size: 1.15rem; line-height: 1; padding: 4px; color: var(--border); }
+.fav:hover { color: var(--muted); }
+.fav.on { color: var(--accent); }
+input.search { flex: 1 1 220px; max-width: 340px; }
+
+/* Vorauszug und eigene Markierungen */
+.sq.pre { box-shadow: inset 0 0 0 100px rgba(196, 64, 48, .5); }
+.sq.mark { box-shadow: inset 0 0 0 100px rgba(224, 138, 30, .55); }
+
+/* Medaillen */
+.medal { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: .75rem; font-weight: 700; color: #2a1d08; border: 2px solid rgba(0, 0, 0, .25); }
+.medal.m3 { background: #d9a93a; }
+.medal.m2 { background: #b9bcc0; }
+.medal.m1 { background: #b9784a; }
+.bot-card .medal { margin-left: auto; }
+
+[hidden] { display: none !important; }
+
+/* Puzzle Rush und Koordinaten */
+.big-number { font-family: var(--serif, inherit); font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.strikes { display: inline-flex; gap: 6px; }
+.strikes i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--border); background: var(--panel-2); }
+.strikes i.on { background: var(--bad); border-color: var(--bad); }
+.score-row { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+
+/* Statistik */
+table.stats td, table.stats th { vertical-align: middle; }
+table.stats .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wdl-cell { width: 45%; min-width: 120px; }
+.wdl { display: flex; gap: 2px; height: 14px; }
+.wdl span { flex-basis: 0; min-width: 3px; }
+.wdl span:first-child { border-radius: 4px 0 0 4px; }
+.wdl span:last-child { border-radius: 0 4px 4px 0; }
+.wdl span:only-child { border-radius: 4px; }
+.wdl .w, .key.w { background: var(--good); }
+.wdl .d, .key.d { background: var(--muted); }
+.wdl .l, .key.l { background: var(--bad); }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.rating-line { width: 100%; max-width: 760px; height: auto; touch-action: pan-y; }
+.rating-line text { font: 12px inherit; font-family: inherit; fill: var(--muted); }
+.rating-line text.value { fill: var(--text); font-weight: 700; font-size: 14px; }
+
+/* Eröffnungsbuch im Analysebrett */
+.book summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+.book-list { max-height: 180px; overflow-y: auto; margin-top: 6px; display: grid; gap: 2px; }
+.book-list button { display: grid; grid-template-columns: 58px 1fr; gap: 8px; align-items: baseline; text-align: left; border: 0; background: transparent; color: inherit; padding: 4px 6px; border-radius: 4px; cursor: pointer; }
+.book-list button:hover { background: var(--panel-2); }
+
+/* Gegnerauswahl */
+.setup-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .setup-layout { grid-template-columns: minmax(0, 1fr); } }

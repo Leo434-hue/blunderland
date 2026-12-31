@@ -89,3 +89,10 @@ Status: **Version 1 fertig** (2026-12-18). Nächster Schritt: GitHub-Repository 
 - Videos von Chess with Akeem konnten nicht angeschaut werden (YouTube/TikTok in der Cloud gesperrt). Einzige gelesene Akeem-Info: TikTok-Beschreibung „Schwarz sollte früh ...e5 spielen oder den Springer auf e4 opfern und dann ...d5“ → Gabeltrick-Linien
 - Design: warm-dunkler Schachclub-Look, Serifenschrift für Überschriften, keine Emojis/Verläufe mehr, Figuren-Silhouetten als Icons, Mini-Bretter in Listen, Opernpartie (Morphy 1858) auf der Startseite
 - Brett: Rahmen + Figurenschatten, neue Bretter Walnuss/Ahorn/Eiche/Marmor/Oliv, Figuren Fresca (Standard), Maestro, Staunty, Gioco, California, Chessnut
+
+## Update 2026-12-31: Vergleich mit chess.com, 282 Varianten
+- chess.com sperrt automatische Zugriffe (Bot-Prüfung), der Vergleich beruht auf Suchergebnissen, Hilfeseiten-Auszügen und Allgemeinwissen
+- Übernommene Ideen (eigene Umsetzung): Hilfestufen mit Medaillen, Tipp, Rücknahme, Patzer-Warnung, Vorauszüge, Pfeile und Markierungen, angefangene Partie fortsetzen, Puzzle-Wertung, Puzzle-Sprint, Koordinaten, Statistik, Fehler üben, Eröffnungsbuch
+- Eröffnungen: 42 mit 282 Varianten, Texte in src/data/repertoire/*.txt. Neue Varianten nur ans Ende einer Eröffnung setzen, weil der Fortschritt unter "id:Nummer" gespeichert ist
+- Prüfung: alle Züge legal; alle rund 2200 Stellungen der 261 neu geschriebenen Varianten kurz mit Stockfish bewertet, auffällige und korrigierte länger
+- Endspiel: Matt mit Springer und Läufer (Stockfish braucht aus der Startstellung 18 Züge, Limit 50)

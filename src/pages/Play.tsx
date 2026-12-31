@@ -1,14 +1,14 @@
 import { Chess, type Square, type PieceSymbol } from 'chess.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import Board, { pieceUrl } from '../components/Board';
-import { Avatar, MoveList } from '../components/Widgets';
+import Board, { pieceUrl, type Arrow } from '../components/Board';
+import { Avatar, EvalBar, Medal, MiniBoard, MoveList } from '../components/Widgets';
 import { BOTS, botById, randomLine, type Bot, type BotEvent } from '../data/bots';
-import { Engine, winPercent } from '../lib/engine';
+import { Engine, winPercent, type EngineLine } from '../lib/engine';
 import { chooseBotMove, uciToMove } from '../lib/botplay';
 import { useT } from '../lib/i18n';
 import { lookupOpening, openingForFens } from '../lib/openings';
-import { go } from '../lib/router';
+import { go, handoff } from '../lib/router';
 import { useSettings } from '../lib/settings';
 import { play, playMoveSound } from '../lib/sound';
 import { games, newId, progress, type Result } from '../lib/storage';
@@ -32,6 +32,20 @@ interface Setup {
   botId: string;
   color: 'w' | 'b' | 'random';
   tc: string;
+  help?: Help;
+}
+
+/** none = nur du und das Brett, some = Tipp und Rücknahme, full = zusätzlich Bewertung und Patzer-Warnung */
+type Help = 'none' | 'some' | 'full';
+
+/** 3 = ohne Hilfe gewonnen, 2 = mit wenig Hilfe, 1 = mit viel Hilfe */
+export type Medals = Record<string, 1 | 2 | 3>;
+
+interface SavedCurrent {
+  setup: Setup;
+  color: 'w' | 'b';
+  moves: string[];
+  helps: number;
 }
 
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -46,29 +60,60 @@ function fmtClock(ms: number) {
 
 export default function Play() {
   const [setup, setSetup] = useState<Setup>(() => progress.get('playSetup', { botId: 'luca', color: 'random', tc: 'none' }));
-  const [game, setGame] = useState<{ setup: Setup; color: 'w' | 'b'; n: number } | null>(null);
+  const [game, setGame] = useState<{ setup: Setup; color: 'w' | 'b'; n: number; moves?: string[]; helps?: number } | null>(null);
+  // Vom Eröffnungstrainer oder Analysebrett: ab dieser Stellung weiterspielen
+  const [from, setFrom] = useState(() => handoff.take<{ moves: string[]; color: 'w' | 'b' }>('play'));
+  const [saved, setSaved] = useState(() => progress.get<SavedCurrent | null>('playCurrent', null));
 
   const start = (s: Setup) => {
     progress.set('playSetup', s);
-    const color = s.color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : s.color;
-    setGame((g) => ({ setup: s, color, n: (g?.n ?? 0) + 1 }));
+    const color = from ? from.color : s.color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : s.color;
+    setGame((g) => ({ setup: s, color, n: (g?.n ?? 0) + 1, moves: from?.moves }));
   };
 
-  if (!game) return <SetupScreen setup={setup} setSetup={setSetup} onStart={() => start(setup)} />;
+  if (!game)
+    return (
+      <SetupScreen setup={setup} setSetup={setSetup} onStart={() => start(setup)} from={from} onClearFrom={() => setFrom(null)}
+        saved={saved} onResume={() => saved && setGame((g) => ({ ...saved, n: (g?.n ?? 0) + 1 }))} />
+    );
   return (
     <Game
       key={game.n}
       bot={botById(game.setup.botId) ?? BOTS[0]}
       color={game.color}
       tc={TIME_CONTROLS.find((t) => t.id === game.setup.tc) ?? TIME_CONTROLS[0]}
-      onRematch={() => setGame((g) => g && { ...g, color: g.color === 'w' ? 'b' : 'w', n: g.n + 1 })}
-      onNew={() => setGame(null)}
+      help={game.setup.help ?? 'some'}
+      startMoves={game.moves}
+      startHelps={game.helps ?? 0}
+      onSave={(moves, helps) => progress.set('playCurrent', moves && game.setup.tc === 'none' ? { setup: game.setup, color: game.color, moves, helps } : null)}
+      onRematch={() => setGame((g) => g && { setup: g.setup, color: from ? g.color : g.color === 'w' ? 'b' : 'w', n: g.n + 1, moves: from?.moves })}
+      onNew={() => {
+        setSaved(progress.get<SavedCurrent | null>('playCurrent', null));
+        setGame(null);
+      }}
     />
   );
 }
 
-function SetupScreen({ setup, setSetup, onStart }: { setup: Setup; setSetup: (s: Setup) => void; onStart: () => void }) {
+function SetupScreen({ setup, setSetup, onStart, from, onClearFrom, saved, onResume }: {
+  setup: Setup;
+  setSetup: (s: Setup) => void;
+  onStart: () => void;
+  from: { moves: string[]; color: 'w' | 'b' } | null;
+  onClearFrom: () => void;
+  saved: SavedCurrent | null;
+  onResume: () => void;
+}) {
   const { tr, txt } = useT();
+  const medals = progress.get<Medals>('medals', {});
+  const help = setup.help ?? 'some';
+  const fromFen = useMemo(() => {
+    if (!from) return null;
+    const c = new Chess();
+    for (const m of from.moves) c.move(m);
+    return c.fen();
+  }, [from]);
+  const savedBot = saved && botById(saved.setup.botId);
   const bot = botById(setup.botId) ?? BOTS[0];
   const friends = BOTS.filter((b) => b.friend);
   const others = BOTS.filter((b) => !b.friend);
@@ -79,12 +124,29 @@ function SetupScreen({ setup, setSetup, onStart }: { setup: Setup; setSetup: (s:
         <div style={{ fontWeight: 700 }}>{b.name}</div>
         <div className="muted small">{b.elo} Elo</div>
       </div>
+      {medals[b.id] && <Medal level={medals[b.id]} />}
     </button>
   );
   return (
-    <div className="play-layout" style={{ gridTemplateColumns: 'minmax(0,1fr) 340px' }}>
+    <div className="setup-layout">
       <div className="stack">
         <h1>{tr('Gegen den Computer', 'Play the computer')}</h1>
+        {fromFen && from && (
+          <div className="card row" style={{ flexWrap: 'nowrap' }}>
+            <MiniBoard fen={fromFen} orientation={from.color} size={96} />
+            <div className="stack" style={{ gap: 6 }}>
+              <b>{tr('Start ab deiner Eröffnung', 'Starting from your opening')}</b>
+              <span className="muted small">{tr(`Du spielst ${from.color === 'w' ? 'Weiß' : 'Schwarz'}. Such dir einen Gegner aus.`, `You play ${from.color === 'w' ? 'White' : 'Black'}. Pick an opponent.`)}</span>
+              <button className="btn small" style={{ alignSelf: 'flex-start' }} onClick={onClearFrom}>{tr('Lieber von vorn', 'Start from move 1 instead')}</button>
+            </div>
+          </div>
+        )}
+        {saved && savedBot && !from && (
+          <div className="card row" style={{ justifyContent: 'space-between' }}>
+            <span>{tr(`Angefangene Partie gegen ${savedBot.name}, Zug ${Math.floor(saved.moves.length / 2) + 1}`, `Unfinished game against ${savedBot.name}, move ${Math.floor(saved.moves.length / 2) + 1}`)}</span>
+            <button className="btn small primary" onClick={onResume}>{tr('Fortsetzen', 'Resume')}</button>
+          </div>
+        )}
         <h3>{tr('Deine Freunde', 'Your friends')}</h3>
         <div className="bot-list">{friends.map(card)}</div>
         <h3 style={{ marginTop: 10 }}>{tr('Bewohner von Blunderland', 'Residents of Blunderland')}</h3>
@@ -98,8 +160,8 @@ function SetupScreen({ setup, setSetup, onStart }: { setup: Setup; setSetup: (s:
           <p className="muted" style={{ margin: 0 }}>{txt(bot.bio)}</p>
         </div>
         <div className="card stack">
-          <h3>{tr('Deine Farbe', 'Your color')}</h3>
-          <div className="seg">
+          {!from && <h3>{tr('Deine Farbe', 'Your color')}</h3>}
+          <div className="seg" hidden={!!from}>
             {(['w', 'random', 'b'] as const).map((c) => (
               <button key={c} className={setup.color === c ? 'on' : ''} onClick={() => setSetup({ ...setup, color: c })}>
                 {c === 'w' ? tr('Weiß', 'White') : c === 'b' ? tr('Schwarz', 'Black') : tr('Zufall', 'Random')}
@@ -114,6 +176,19 @@ function SetupScreen({ setup, setSetup, onStart }: { setup: Setup; setSetup: (s:
               </button>
             ))}
           </div>
+          <h3 style={{ marginTop: 6 }}>{tr('Hilfe', 'Help')}</h3>
+          <div className="seg">
+            {(['none', 'some', 'full'] as Help[]).map((h) => (
+              <button key={h} className={help === h ? 'on' : ''} onClick={() => setSetup({ ...setup, help: h })}>
+                {h === 'none' ? tr('Keine', 'None') : h === 'some' ? tr('Etwas', 'Some') : tr('Training', 'Training')}
+              </button>
+            ))}
+          </div>
+          <div className="muted small">
+            {help === 'none' ? tr('Nur du und das Brett. Ein Sieg bringt Gold.', 'Just you and the board. A win earns gold.')
+              : help === 'some' ? tr('Tipps und Rücknahme erlaubt. Ohne sie gewinnst du Gold, mit bis zu drei Silber.', 'Hints and takebacks allowed. Gold without them, silver with up to three.')
+              : tr('Bewertungsbalken und Warnung bei Patzern. Ein Sieg bringt Bronze.', 'Evaluation bar and blunder warnings. A win earns bronze.')}
+          </div>
           <button className="btn primary big" style={{ marginTop: 8 }} onClick={onStart}>
             {tr('Spiel starten', 'Start game')}
           </button>
@@ -127,16 +202,49 @@ interface EndState {
   result: Result;
   reason: string;
   gameId: string;
+  medal?: 1 | 2 | 3;
 }
 
-function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'; tc: TimeControl; onRematch: () => void; onNew: () => void }) {
+/** Spielt die Startzüge nach (Eröffnungstrainer oder fortgesetzte Partie) */
+function replay(moves: string[]) {
+  const c = new Chess();
+  const fens = [c.fen()];
+  let last: [string, string] | null = null;
+  for (const m of moves) {
+    const r = c.move(m);
+    fens.push(c.fen());
+    last = [r.from, r.to];
+  }
+  return { c, fens, last };
+}
+
+function Game({ bot, color, tc, help, startMoves = [], startHelps, onSave, onRematch, onNew }: {
+  bot: Bot;
+  color: 'w' | 'b';
+  tc: TimeControl;
+  help: Help;
+  startMoves?: string[];
+  startHelps: number;
+  onSave: (moves: string[] | null, helps: number) => void;
+  onRematch: () => void;
+  onNew: () => void;
+}) {
   const { tr, txt } = useT();
   const { settings } = useSettings();
-  const chess = useRef(new Chess());
-  const [fen, setFen] = useState(chess.current.fen());
-  const [moves, setMoves] = useState<string[]>([]);
-  const [fens, setFens] = useState<string[]>([chess.current.fen()]);
-  const [lastMove, setLastMove] = useState<[string, string] | null>(null);
+  const [init] = useState(() => replay(startMoves));
+  const chess = useRef(init.c);
+  const [fen, setFen] = useState(init.c.fen());
+  const [moves, setMoves] = useState<string[]>(startMoves);
+  const [fens, setFens] = useState<string[]>(init.fens);
+  const [lastMove, setLastMove] = useState<[string, string] | null>(init.last);
+  const [helps, setHelps] = useState(startHelps);
+  const helpsRef = useRef(startHelps);
+  const [hint, setHint] = useState<{ uci: string; stage: 1 | 2 } | null>(null);
+  const [hintBusy, setHintBusy] = useState(false);
+  const [warn, setWarn] = useState<string | null>(null);
+  const [evalLine, setEvalLine] = useState<EngineLine | null>(null);
+  const helper = useRef<Engine | null>(null); // zweite Engine für Tipps und Bewertung
+  const evalBefore = useRef<{ fen: string; wp: number } | null>(null);
   const [orientation, setOrientation] = useState<'w' | 'b'>(color);
   const [speech, setSpeech] = useState<string | null>(null);
   const [thinking, setThinking] = useState(false);
@@ -146,6 +254,8 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
   const engine = useRef<Engine | null>(null);
   const lastEval = useRef<number | null>(null);
   const lastSpeechPly = useRef(-10);
+  const fensRef = useRef(fens);
+  fensRef.current = fens;
   const endRef = useRef<EndState | null>(null);
 
   // Uhren
@@ -157,9 +267,47 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
   useEffect(() => {
     engine.current = new Engine();
     say('greet', true);
-    return () => engine.current?.terminate();
+    if (help !== 'none') helper.current = new Engine();
+    return () => {
+      engine.current?.terminate();
+      helper.current?.terminate();
+      helper.current = null;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Angefangene Partie merken
+  useEffect(() => {
+    if (!end) onSave(moves.length > startMoves.length || startHelps ? moves : null, helps);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [moves, helps]);
+
+  // Training: jede Stellung bewerten und bei einem Patzer warnen
+  useEffect(() => {
+    setHint(null);
+    if (help !== 'full' || end || !helper.current) return;
+    const c = new Chess(fen);
+    if (c.isGameOver()) return;
+    // Nach dem eigenen Zug alte Rechnungen abbrechen; nach dem Bot-Zug darf die Patzer-Prüfung noch fertig laufen
+    if (c.turn() !== color) helper.current.stop();
+    void helper.current.analyse(fen, { depth: 14, movetime: 900 }).then((r) => {
+      const l = r.lines[0];
+      if (!l || chess.current.history().length === 0 || !fensRef.current.includes(fen)) return;
+      if (chess.current.fen() === fen) setEvalLine(l);
+      const wp = color === 'w' ? winPercent(l.cp) : 100 - winPercent(l.cp);
+      if (c.turn() === color) evalBefore.current = { fen, wp };
+      else {
+        const i = fensRef.current.lastIndexOf(fen);
+        const b = evalBefore.current;
+        if (b && fensRef.current[i - 1] === b.fen && b.wp - wp > 18 && r.bestmove) {
+          const reply = new Chess(fen).move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] });
+          const mine = chess.current.history()[i - 1];
+          setWarn(tr(`${mine} war ein Fehler: Stark ist jetzt ${reply.san}. Du kannst den Zug zurücknehmen.`, `${mine} was a mistake: ${reply.san} is strong now. You can take the move back.`));
+        }
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fen, end]);
 
   const say = (ev: BotEvent, always = false) => {
     const ply = chess.current.history().length;
@@ -197,13 +345,21 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
         opening: op ? `${op.eco} ${op.name}` : undefined,
         timeControl: tc.id,
       });
-      const e = { result, reason, gameId: id };
+      const playerWon = (result === '1-0' && color === 'w') || (result === '0-1' && color === 'b');
+      let medal: EndState['medal'];
+      if (playerWon) {
+        const n = helpsRef.current;
+        medal = help === 'full' || n > 3 ? 1 : n > 0 ? 2 : 3;
+        const all = progress.get<Medals>('medals', {});
+        if ((all[bot.id] ?? 0) < medal) progress.set('medals', { ...all, [bot.id]: medal });
+      }
+      const e = { result, reason, gameId: id, medal };
       endRef.current = e;
+      onSave(null, 0);
       setEnd(e);
       engine.current?.stop();
       setThinking(false);
       play('end');
-      const playerWon = (result === '1-0' && color === 'w') || (result === '0-1' && color === 'b');
       const botWon = (result === '1-0' && color === 'b') || (result === '0-1' && color === 'w');
       if (playerWon) {
         say('botLoses', true);
@@ -214,7 +370,7 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
       else say('draw', true);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [bot, color, tc, settings.animations],
+    [bot, color, tc, help, settings.animations],
   );
 
   const checkGameOver = () => {
@@ -315,9 +471,67 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
     if (end || chess.current.turn() !== color || viewPly !== null) return false;
     const res = applyMove({ from, to, promotion });
     if (!res) return false;
+    setWarn(null);
     checkGameOver();
     return true;
   };
+
+  const countHelp = () => {
+    helpsRef.current++;
+    setHelps(helpsRef.current);
+  };
+
+  const canTakeBack = help !== 'none' && !end && moves.length - startMoves.length >= (chess.current.turn() === color ? 2 : 1);
+  const takeBack = () => {
+    if (!canTakeBack) return;
+    const c = chess.current;
+    engine.current?.stop();
+    setThinking(false);
+    const n = c.turn() === color ? 2 : 1;
+    for (let i = 0; i < n; i++) c.undo();
+    const h = c.history({ verbose: true });
+    const l = h[h.length - 1];
+    countHelp();
+    setWarn(null);
+    setHint(null);
+    lastEval.current = null;
+    turnStart.current = Date.now();
+    setFen(c.fen());
+    setMoves(h.map((m) => m.san));
+    setFens((f) => f.slice(0, h.length + 1));
+    setLastMove(l ? [l.from, l.to] : null);
+    setViewPly(null);
+  };
+
+  /** Erster Klick: welche Figur? Zweiter Klick: der Zug. */
+  const askHint = async () => {
+    if (end || chess.current.turn() !== color || !helper.current) return;
+    if (hint) {
+      setHint({ ...hint, stage: 2 });
+      return;
+    }
+    const f = chess.current.fen();
+    setHintBusy(true);
+    const r = await helper.current.analyse(f, { depth: 16, movetime: 1500 });
+    setHintBusy(false);
+    if (r.bestmove && chess.current.fen() === f) {
+      countHelp();
+      setHint({ uci: r.bestmove, stage: 1 });
+    }
+  };
+
+  // Tasten: Pfeile blättern, X dreht das Brett
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName) || e.metaKey || e.ctrlKey) return;
+      const n = moves.length;
+      if (e.key === 'ArrowLeft') setViewPly((p) => Math.max(0, (p ?? n) - 1));
+      if (e.key === 'ArrowRight') setViewPly((p) => (p === null || p + 1 >= n ? null : p + 1));
+      if (e.key === 'x') setOrientation((o) => (o === 'w' ? 'b' : 'w'));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [moves.length]);
 
   const resign = () => {
     setConfirmResign(false);
@@ -344,6 +558,9 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
   const opening = useMemo(() => openingForFens(fens) ?? lookupOpening(fen), [fens, fen]);
 
   const shownFen = viewPly !== null ? fens[viewPly] : fen;
+  const shownLast = useMemo(() => (viewPly === null ? lastMove : replay(moves.slice(0, viewPly)).last), [viewPly, lastMove, moves]);
+  const hintArrows: Arrow[] = hint?.stage === 2 && viewPly === null ? [{ from: hint.uci.slice(0, 2), to: hint.uci.slice(2, 4), color: '#3d8be0e6' }] : [];
+  const hintSquares: Record<string, string> = hint && viewPly === null ? { [hint.uci.slice(0, 2)]: 'rgba(61,139,224,.5)' } : {};
 
   const playerBar = (side: 'w' | 'b') => {
     const isBot = side !== color;
@@ -382,14 +599,20 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
     <div className="play-layout">
       <div>
         {playerBar(orientation === 'w' ? 'b' : 'w')}
-        <div className="board-wrap">
-          <Board
-            fen={shownFen}
-            orientation={orientation}
-            movable={end || viewPly !== null ? 'none' : color}
-            onMove={onUserMove}
-            lastMove={viewPly === null ? lastMove : null}
-          />
+        <div className="board-col">
+          {help === 'full' && <EvalBar cp={evalLine?.cp ?? null} mate={evalLine?.mate} orientation={orientation} />}
+          <div className="board-wrap">
+            <Board
+              fen={shownFen}
+              orientation={orientation}
+              movable={end || viewPly !== null ? 'none' : color}
+              onMove={onUserMove}
+              lastMove={shownLast}
+              arrows={hintArrows}
+              highlights={hintSquares}
+              premoves
+            />
+          </div>
         </div>
         {playerBar(orientation)}
       </div>
@@ -409,13 +632,36 @@ function Game({ bot, color, tc, onRematch, onNew }: { bot: Bot; color: 'w' | 'b'
           <div className="result-banner">
             <h2>{playerWon ? tr('Du hast gewonnen!', 'You won!') : isDraw ? tr('Unentschieden', 'Draw') : tr(`${bot.name} gewinnt`, `${bot.name} wins`)}</h2>
             <div>{end.reason} · {end.result}</div>
+            {end.medal && (
+              <div className="row" style={{ justifyContent: 'center', marginTop: 8 }}>
+                <Medal level={end.medal} />
+                <span>{end.medal === 3 ? tr('Gold: ohne Hilfe gewonnen', 'Gold: won without help') : end.medal === 2 ? tr('Silber: mit wenig Hilfe', 'Silver: with a little help') : tr('Bronze: mit viel Hilfe', 'Bronze: with a lot of help')}</span>
+              </div>
+            )}
             <div className="row" style={{ justifyContent: 'center', marginTop: 12 }}>
-              <button className="btn" style={{ background: '#fff', color: '#4b2fd0', border: 0 }} onClick={() => go('review/' + end.gameId)}>
+              <button className="btn primary" onClick={() => go('review/' + end.gameId)}>
                 {tr('Partie-Review', 'Game review')}
               </button>
               <button className="btn" onClick={onRematch}>{tr('Revanche', 'Rematch')}</button>
               <button className="btn" onClick={onNew}>{tr('Neuer Gegner', 'New opponent')}</button>
             </div>
+          </div>
+        )}
+
+        {warn && !end && (
+          <div className="feedback bad" style={{ justifyContent: 'space-between' }}>
+            <span>{warn}</span>
+            <button className="btn small" onClick={takeBack} disabled={!canTakeBack}>{tr('Zurücknehmen', 'Take back')}</button>
+          </div>
+        )}
+
+        {help !== 'none' && !end && (
+          <div className="card row">
+            <button className="btn small" onClick={() => void askHint()} disabled={hintBusy || thinking || chess.current.turn() !== color || viewPly !== null || hint?.stage === 2}>
+              {hintBusy ? tr('Rechnet …', 'Thinking …') : hint ? tr('Zug zeigen', 'Show move') : tr('Tipp', 'Hint')}
+            </button>
+            <button className="btn small" onClick={takeBack} disabled={!canTakeBack}>{tr('Zug zurücknehmen', 'Take back')}</button>
+            <span className="muted small">{tr(`Hilfen: ${helps}`, `Help used: ${helps}`)}</span>
           </div>
         )}
 

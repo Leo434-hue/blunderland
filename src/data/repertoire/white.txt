@@ -1,0 +1,390 @@
+# italian ; w ; e4 ; 5 ; Italienische Partie | Italian Game
+> Klassisch und einfach: schnelle Entwicklung, der Läufer auf c4 zielt auf f7. | Classical and simple: fast development, the bishop on c4 eyes f7.
+= Giuoco Piano (3...Bc5)
+- Mit c3 und d4 | With c3 and d4 : e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5
+~ c3 bereitet d4 vor. Schwarz muss mit ...d5 im Zentrum gegenhalten, sonst überrollen ihn deine Bauern. | c3 prepares d4. Black has to hit back with ...d5 or your pawns roll forward.
+- Giuoco Pianissimo (ruhig) | Giuoco Pianissimo (quiet) : e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d6 O-O O-O Re1 a6
+~ Heute die beliebteste Form. Plan: Springer b1–d2–f1–g3, später d4. | Today’s most popular form. Plan: knight b1–d2–f1–g3, d4 later.
+= Zweispringerspiel (3...Nf6) | Two Knights (3...Nf6)
+- Ruhig mit d3 | Quiet with d3 : e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3
+~ Du deckst e4 und gehst den scharfen Abspielen aus dem Weg. | You guard e4 and avoid the sharp lines.
+- 4.Ng5 Hauptvariante | 4.Ng5 main line : e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Bd3 Nd5 Nf3 Bd6 O-O
+~ Du greifst f7 doppelt an. Schwarz opfert einen Bauern für Entwicklung, du musst sauber rochieren. | You attack f7 twice. Black gives a pawn for development, so get castled cleanly.
+- Fried Liver Attack : e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 O-O c6 d4
+~ Nach 5...Nxd5? kommt das Springeropfer auf f7. Der König muss nach e6, um d5 zu decken. | After 5...Nxd5? comes the knight sacrifice on f7. The king must go to e6 to hold d5.
+- Traxler-Gegenangriff | Traxler Counterattack : e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ Ke7 Bd5 Rf8 O-O d6 c3
+~ Nimm mit dem Läufer, nicht mit dem Springer. So vermeidest du ...Bxf2+ mit wildem Angriff. | Take with the bishop, not the knight. That avoids the wild ...Bxf2+ attack.
+= Gambits und Seltenes | Gambits and rare lines
+- Evans-Gambit angenommen | Evans Gambit accepted : e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qd7 dxe5
+~ Ein Bauer für Tempo: c3 und d4 kommen mit Angriff auf den Läufer. Qb3 zielt auf f7. | A pawn for tempo: c3 and d4 come while hitting the bishop. Qb3 aims at f7.
+- Evans-Gambit abgelehnt | Evans Gambit declined : e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 a6 Nc3 Nf6 Nd5
+~ Mit a4 gewinnst du Raum am Damenflügel und drohst, den Läufer einzusperren. | a4 gains queenside space and threatens to trap the bishop.
+- Ungarische Verteidigung 3...Be7 | Hungarian Defence 3...Be7 : e4 e5 Nf3 Nc6 Bc4 Be7 d4 d6 dxe5 dxe5 Qxd8+ Bxd8 Nc3
+~ Gegen passives Spiel sofort d4. Du hast die bessere Entwicklung. | Against passive play go d4 at once. You are better developed.
+- Falle 3...Nd4 (Blackburne) | Trap 3...Nd4 (Blackburne) : e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 c3 d6 O-O Nf6 cxd4
+~ Nicht auf e5 schlagen, dann kommt ...Qg5! Einfach den Springer tauschen, dann stehst du besser. | Don’t take on e5, ...Qg5! follows. Just trade knights and you are better.
+
+# ruy ; w ; e4 ; 5 ; Spanische Partie | Ruy Lopez
+> Eine der ältesten und stärksten Eröffnungen. Druck auf den Springer c6. | One of the oldest and strongest openings. Pressure on the c6 knight.
+= Geschlossen | Closed
+- Grundstellung | Main position : e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3
+~ h3 verhindert ...Bg4, danach kommt d4 mit starkem Zentrum. | h3 stops ...Bg4, then d4 follows with a strong centre.
+= Berliner Mauer | Berlin Wall
+- Endspiel nach 4.O-O | Endgame after 4.O-O : e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8
+~ Schwarz darf nicht mehr rochieren, hat aber das Läuferpaar. Du hast die bessere Bauernmehrheit am Königsflügel. | Black can’t castle but has the bishop pair. You have the healthier kingside majority.
+= Abtausch | Exchange
+- Abtauschvariante 4.Bxc6 | Exchange 4.Bxc6 : e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4
+~ Ziel ist das Endspiel: Deine vier Bauern am Königsflügel machen einen Freibauern, die Doppelbauern von Schwarz nicht. | Aim for the endgame: your four kingside pawns create a passer, Black’s doubled pawns don’t.
+= Geschlossen | Closed
+- Tschigorin 9...Na5 | Chigorin 9...Na5 : e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2
+~ Der Läufer bleibt auf der Diagonale nach h7. Der Springer wandert über f1 nach g3. | The bishop keeps the diagonal to h7. The knight travels via f1 to g3.
+- Breyer 9...Nb8 : e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2
+~ Schwarz stellt den Springer nach d7 um. Du nutzt die Zeit für d4. | Black reroutes the knight to d7. You use the time for d4.
+- Anti-Marshall 8.h3 : e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 a3
+~ Nach 7...O-O droht das Marshall-Gambit mit ...d5. Mit h3 und d3 nimmst du ihm den Reiz. | After 7...O-O Black hints at the Marshall ...d5. h3 and d3 take the fun out of it.
+= Berliner Mauer | Berlin Wall
+- Ohne Endspiel: 4.d3 | No endgame: 4.d3 : e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 Nbd2
+~ Wer das Berliner Endspiel nicht mag, spielt d3 und behält die Damen. | If you don’t like the Berlin endgame, play d3 and keep the queens.
+= Offen und Nebenvarianten | Open and sidelines
+- Offener Spanier 5...Nxe4 | Open Spanish 5...Nxe4 : e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3
+~ Schwarz hat aktive Figuren, du den starken Bauern auf e5. c3 rettet dem Läufer das Feld c2. | Black has active pieces, you have the strong e5 pawn. c3 saves c2 for the bishop.
+- Steinitz 3...d6 : e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1
+~ Re1 stellt eine alte Falle: Rochiert Schwarz sofort, gewinnst du auf e5 Material. | Re1 sets an old trap: if Black castles at once, you win material on e5.
+- Schliemann 3...f5 : e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 Nf6 Qe2 d5 Nxf6+ gxf6 d4
+~ Nicht auf f5 schlagen. Entwickle dich und öffne mit d4 das Zentrum gegen den König. | Don’t take on f5. Develop and open the centre with d4 against the king.
+- Klassisch 3...Bc5 | Classical 3...Bc5 : e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 d4 exd4 e5 Nd5 O-O O-O cxd4 Bb6
+~ Der Läufer auf c5 hilft dir: c3 und d4 kommen mit Tempo. | The bishop on c5 helps you: c3 and d4 come with tempo.
+- Bird 3...Nd4 : e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6 Ba4
+~ Tauschen, rochieren, d3. Der Bauer auf d4 ist für Schwarz eher Last als Hilfe. | Trade, castle, d3. The d4 pawn is more burden than help for Black.
+
+# scotch ; w ; e4 ; 5 ; Schottische Partie | Scotch Game
+> 3.d4 öffnet sofort das Zentrum. Weniger Theorie als im Spanier, viel Aktivität. | 3.d4 opens the centre at once. Less theory than the Ruy Lopez, lots of activity.
+= Hauptvarianten | Main lines
+- Mieses 5.Nxc6 : e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3
+~ Beide Damen stehen kurz komisch. Mit c4 und b3 löst du die Fesselung und behältst den Raum. | Both queens look odd for a moment. c4 and b3 solve the pin and keep your space.
+- Klassisch 4...Bc5 | Classical 4...Bc5 : e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 O-O O-O
+~ Be3 droht Nxc6 mit Läufergewinn auf c5. c3 deckt d4 fest. | Be3 threatens Nxc6 winning the c5 bishop. c3 props up d4.
+- Steinitz 4...Qh4 : e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8 O-O
+~ Schwarz raubt einen Bauern und verliert dafür die Rochade. Dein Angriff ist viel mehr wert. | Black grabs a pawn and loses castling rights. Your attack is worth far more.
+- Springertausch 4...Nxd4 | Knight trade 4...Nxd4 : e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 d6 Nc3 Nf6 Bg5 Be7 O-O-O
+~ Deine Dame steht im Zentrum sicher, weil kein Springer sie mehr angreift. Lange Rochade und Angriff. | Your queen is safe in the centre because no knight can hit it. Castle long and attack.
+= Schottisches Gambit (4.Bc4) | Scotch Gambit (4.Bc4)
+- Gegen 4...Nf6 | Against 4...Nf6 : e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O
+~ Nach e5 ist ...d5 die richtige Antwort. Du bekommst den Bauern zurück und hast e5 als Vorposten. | After e5, ...d5 is the right reply. You regain the pawn and own the e5 outpost.
+- Gegen 4...Bc5 mit c3 | Against 4...Bc5 with c3 : e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 c3 dxc3 Bxf7+ Kxf7 Qd5+ Kf8 Qxc5+
+~ Nimmt Schwarz auf c3, holst du mit Bxf7+ und Qd5+ alles zurück, und der König steht offen. | If Black takes on c3, Bxf7+ and Qd5+ win it all back and the king is exposed.
+
+# vienna ; w ; e4 ; 3 ; Wiener Partie | Vienna Game
+> 2.Nc3 mit der Idee f4: angriffslustig, aber solider als das Königsgambit. | 2.Nc3 with the idea f4: aggressive, but sounder than the King’s Gambit.
+= Wiener Gambit (2...Nf6 3.f4) | Vienna Gambit (2...Nf6 3.f4)
+- Hauptvariante 3...d5 | Main line 3...d5 : e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3
+~ 3...d5 ist die einzige richtig gute Antwort. Danach entwickelst du dich normal mit Raumvorteil. | 3...d5 is the only really good reply. Then develop normally with more space.
+- Angenommen 3...exf4? | Accepted 3...exf4? : e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d6 d4 dxe5 Qe2 Be7 Qxe5
+~ Der häufigste Fehler: e5 jagt den Springer nach Hause zurück. | The most common mistake: e5 sends the knight back home.
+- Gegen 3...d6 | Against 3...d6 : e4 e5 Nc3 Nf6 f4 d6 Nf3 Nc6 Bb5 Bd7 d3
+~ Schwarz deckt e5 nur passiv. Entwickle dich und halte den Druck. | Black guards e5 passively. Develop and keep the pressure.
+- Gegen 3...Nc6 | Against 3...Nc6 : e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Ng6 e5 Ng8 Nf3
+~ Zwei Bauern im Zentrum, zwei vertriebene Springer. Du stehst klar besser. | Two centre pawns, two chased knights. You are clearly better.
+= Andere 2. Züge | Other 2nd moves
+- 2...Nc6 3.Bc4 : e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2 Nxc4 dxc4
+~ Schwarz bekommt den Läufer, du bekommst d5 und die d-Linie. | Black gets the bishop, you get d5 and the d-file.
+- 2...Bc5 3.Nf3 : e4 e5 Nc3 Bc5 Nf3 d6 d4 exd4 Nxd4 Nf6 Be2 O-O O-O
+~ Mit d4 bekommst du ein gutes Zentrum und einfache Entwicklung. | d4 gives you a good centre and easy development.
+- Frankenstein-Dracula : e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 Qd5 Qe7 Nxc7+ Kd8 Nxa8 b6
+~ Zum Spaß und als Überraschung: Du gewinnst den Turm, Schwarz bekommt Angriff. | For fun and surprise: you win the rook, Black gets an attack.
+
+# kingsgambit ; w ; e4 ; 3 ; Königsgambit | King’s Gambit
+> 2.f4! Romantisches Angriffsschach. Riskant, aber gegen Unvorbereitete sehr gefährlich. | 2.f4! Romantic attacking chess. Risky, but very dangerous against the unprepared.
+= Angenommen (2...exf4) | Accepted (2...exf4)
+- Kieseritzky 5.Ne5 : e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4
+~ h4 zerlegt die Bauernkette, bevor Schwarz sie mit ...h6 sichert. | h4 breaks the pawn chain before Black secures it with ...h6.
+- Modern 3...d5 : e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 Bxd5 Qxd5 Nc3
+~ Schwarz gibt den Bauern zurück. Nc3 gewinnt Tempo gegen die Dame. | Black returns the pawn. Nc3 gains time on the queen.
+- Fischer 3...d6 : e4 e5 f4 exf4 Nf3 d6 d4 g5 h4 g4 Ng1 Bh6 Nc3
+~ ...d6 verhindert Ne5. Der Springer geht nach g1 zurück und kommt über e2 wieder. | ...d6 stops Ne5. The knight returns to g1 and comes back via e2.
+- Muzio-Gambit (Springeropfer) | Muzio Gambit (knight sacrifice) : e4 e5 f4 exf4 Nf3 g5 Bc4 g4 O-O gxf3 Qxf3 Qf6 e5 Qxe5 d3
+~ Du opferst eine ganze Figur für Entwicklung und die offene f-Linie. Nur für Mutige. | You give a whole piece for development and the open f-file. For the brave only.
+= Abgelehnt | Declined
+- Falkbeer 2...d5 : e4 e5 f4 d5 exd5 e4 d3 Nf6 dxe4 Nxe4 Nf3 Bc5 Qe2
+~ Den Bauern e4 sofort mit d3 angreifen, sonst klemmt er dich ein. | Attack the e4 pawn at once with d3 or it cramps you.
+- 2...Bc5 : e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2
+~ Nicht auf e5 schlagen: ...Qh4+ gewinnt. Mit c3 und d4 baust du das Zentrum auf. | Don’t take on e5: ...Qh4+ wins. Build the centre with c3 and d4.
+
+# danish ; w ; e4 ; 5 ; Dänisches Gambit | Danish Gambit
+> Zwei Bauern für zwei Läufer, die auf den König zielen. Stark im Blitz. | Two pawns for two bishops aiming at the king. Strong in blitz.
+= Angenommen | Accepted
+- Schlechter-Verteidigung 5...d5 | Schlechter Defence 5...d5 : e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2
+~ Beste Antwort von Schwarz. Material ist ausgeglichen, es bleibt ein ruhiges Endspiel. | Black’s best. Material is level and a quiet endgame remains.
+- Gegen 5...Nf6 | Against 5...Nf6 : e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 e5 d5 exf6 dxc4 Qxd8+ Kxd8 fxg7
+~ Der Bauer auf g7 greift Turm und Läufer an. Du gewinnst Material zurück. | The g7 pawn hits rook and bishop. You win material back.
+- Gierig mit 5...Bb4+ | Greedy with 5...Bb4+ : e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Ne2
+~ Einfach entwickeln und kurz rochieren. Die Läufer machen die Arbeit. | Just develop and castle short. The bishops do the work.
+= Abgelehnt | Declined
+- 3...d5 : e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 Bb4+ Nc3
+~ Ruhige Stellung mit Isolani auf d4: Du hast Raum und aktive Figuren. | A calm isolated-pawn position: you have space and active pieces.
+
+# opensicilian ; w ; e4 ; 5 ; Offener Sizilianer | Open Sicilian
+> Gegen 1...c5 die kritische Antwort: Nf3 und d4 mit Angriff am Königsflügel. | The critical answer to 1...c5: Nf3 and d4 with a kingside attack.
+= Gegen 2...d6 | Against 2...d6
+- Najdorf: Englischer Angriff | Najdorf: English Attack : e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O
+~ f3, Qd2, lange Rochade und dann g4–g5. Wer schneller angreift, gewinnt. | f3, Qd2, castle long, then g4–g5. The faster attack wins.
+- Drachen: Jugoslawischer Angriff | Dragon: Yugoslav Attack : e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3
+~ Danach h4–h5 und Bh6: den Drachenläufer tauschen und auf der h-Linie mattsetzen. | Then h4–h5 and Bh6: trade the Dragon bishop and mate on the h-file.
+- Klassisch: Richter-Rauser | Classical: Richter-Rauzer : e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O Bd7 f4
+~ Bg5 droht, die Bauern von Schwarz zu verdoppeln. Druck auf d6 über die d-Linie. | Bg5 threatens to double Black’s pawns. Pressure on d6 down the file.
+= Gegen 2...Nc6 | Against 2...Nc6
+- Sweschnikow | Sveshnikov : e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3
+~ Das Feld d5 gehört dir. Der Springer a3 kommt über c2 zurück ins Spiel. | The d5 square is yours. The a3 knight returns via c2.
+- Beschleunigter Drachen (Maroczy) | Accelerated Dragon (Maroczy) : e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2
+~ Die Bauern auf c4 und e4 verhindern ...d5. Schwarz bekommt kaum Luft. | Pawns on c4 and e4 stop ...d5. Black can hardly breathe.
+= Gegen 2...e6 | Against 2...e6
+- Taimanow | Taimanov : e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O
+~ Derselbe Aufbau wie im Englischen Angriff, du musst nichts Neues lernen. | The same setup as in the English Attack, nothing new to learn.
+- Kan 4...a6 : e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4
+~ Ohne Nc3 kannst du c4 spielen und bekommst wieder die Maroczy-Klammer. | Without Nc3 you can play c4 and get the Maroczy bind again.
+
+# alapin ; w ; e4 ; 3 ; Alapin gegen Sizilianisch (2.c3) | Alapin vs Sicilian (2.c3)
+> Wenig Theorie, klarer Plan: c3 und dann d4 mit Bauernzentrum. | Little theory, clear plan: c3 and then d4 with a pawn centre.
+= Hauptantworten | Main replies
+- 2...Nf6 : e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7
+~ e5 jagt den Springer. Bb5 fesselt und macht Druck auf c6. | e5 chases the knight. Bb5 pins and presses c6.
+- 2...d5 3.exd5 mit ...Nf6 | 2...d5 3.exd5 with ...Nf6 : e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Na3 Nc6 Nb5
+~ Weil c3 steht, kann Nc3 die Dame nicht angreifen. Der Springer kommt über a3 nach b5. | With a pawn on c3, Nc3 can’t hit the queen. The knight goes a3–b5.
+- 2...d5 mit ...Bg4 | 2...d5 with ...Bg4 : e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 cxd4 cxd4 e6 Nc3
+~ Nach dem Tausch auf d4 ist c3 frei, und Nc3 gewinnt ein Tempo. | After the trade on d4, c3 is free and Nc3 gains a tempo.
+= Seltener | Less common
+- 2...e6 : e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3
+~ Das ist die Vorstoßvariante im Franzosen. a3 bereitet b4 vor. | This is the French Advance. a3 prepares b4.
+- 2...d6 : e4 c5 c3 d6 d4 Nf6 Bd3 cxd4 cxd4 g6 Nc3 Bg7 Nge2
+~ Du bekommst das volle Zentrum geschenkt. | You get the full centre for free.
+- 2...e5 : e4 c5 c3 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O
+~ Schwarz hat ein Loch auf d5. Spiel wie in der Italienischen Partie. | Black has a hole on d5. Play like the Italian Game.
+
+# morra ; w ; e4 ; 5 ; Smith-Morra-Gambit | Smith-Morra Gambit
+> Gegen Sizilianisch: ein Bauer für schnelle Entwicklung und offene Linien. | Against the Sicilian: a pawn for fast development and open files.
+= Angenommen (3...dxc3) | Accepted (3...dxc3)
+- Klassischer Aufbau | Classical setup : e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1
+~ Immer derselbe Aufbau: Bc4, O-O, Qe2, Rd1. Dann droht e5. | Always the same setup: Bc4, O-O, Qe2, Rd1. Then e5 is coming.
+- Gegen die Sibirische Falle | Versus the Siberian Trap : e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Nb5 Qb8 e5
+~ Nicht Qe2? und h3?? spielen, dann gewinnt ...Nd4. Nb5 ist richtig. | Don’t play Qe2? and h3??, ...Nd4 wins. Nb5 is correct.
+- Falle 6...Nf6? 7.e5 | Trap 6...Nf6? 7.e5 : e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 dxe5 Qxd8+ Nxd8 Nb5
+~ Nach dem Damentausch droht die Springergabel auf c7. | After the queen trade the knight fork on c7 is threatened.
+= Abgelehnt | Declined
+- 3...Nf6 : e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4
+~ Du landest in der Alapin-Variante mit gutem Zentrum. | You land in the Alapin with a good centre.
+- 3...d3 : e4 c5 d4 cxd4 c3 d3 Bxd3 Nc6 c4 g6 Nf3 Bg7 O-O
+~ Schwarz gibt den Bauern zurück. Mit c4 bekommst du die Klammer auf d5. | Black returns the pawn. c4 gives you the bind on d5.
+
+# e4rep ; w ; e4 ; 1 ; 1.e4: Antworten auf alles andere | 1.e4: answers to everything else
+> Ein kleines Repertoire gegen Französisch, Caro-Kann, Skandinavisch, Russisch, Pirc und Co. | A small repertoire against the French, Caro-Kann, Scandinavian, Petrov, Pirc and more.
+= Französisch (1...e6) | French (1...e6)
+- Vorstoß mit 6...c4 | Advance with 6...c4 : e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Be2
+~ Schwarz macht den Damenflügel zu. Du spielst am Königsflügel. | Black closes the queenside. You play on the kingside.
+- Vorstoß mit 6...Nh6 | Advance with 6...Nh6 : e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5 Bb2
+~ b4 gewinnt Raum, Bb2 deckt d4. | b4 gains space, Bb2 guards d4.
+= Caro-Kann (1...c6)
+- Vorstoß 3...Bf5 | Advance 3...Bf5 : e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 O-O
+~ Solide Entwicklung. Nach ...c5 stützt Be3 das Zentrum. | Solid development. After ...c5, Be3 supports the centre.
+- Vorstoß 3...c5 | Advance 3...c5 : e4 c6 d4 d5 e5 c5 dxc5 e6 Be3 Nd7 Nf3
+~ Einfach nehmen und den Bauern mit Be3 erst mal decken. | Just take and hold the pawn with Be3 for now.
+= Skandinavisch (1...d5) | Scandinavian (1...d5)
+- 3...Qa5 : e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Bc4 e6 Bd2 c6 Qe2
+~ Bd2 droht einen Springerzug mit Angriff auf die Dame. | Bd2 threatens a knight move that hits the queen.
+- 2...Nf6 : e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 c4 Nb6 Nc3 Bg7 h3
+~ Du bekommst das Zentrum. h3 verhindert ...Bg4. | You get the centre. h3 stops ...Bg4.
+= Russisch und Philidor (1...e5) | Petrov and Philidor (1...e5)
+- Russisch: Hauptvariante | Petrov: main line : e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4
+~ c4 greift den Springer im Zentrum an. | c4 undermines the central knight.
+- Russisch: Falle 3...Nxe4? | Petrov: trap 3...Nxe4? : e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+
+~ Abzugsschach! Der Springer gewinnt die Dame. | Discovered check! The knight wins the queen.
+- Philidor 3...exd4 : e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2
+~ Mehr Raum. Du kannst lang rochieren und angreifen. | More space. You can castle long and attack.
+- Philidor: Légals Matt | Philidor: Légal’s Mate : e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#
+~ Das berühmte Damenopfer. Klappt nur, wenn der Springer auf e5 nicht geschlagen werden kann. | The famous queen sacrifice. Only works if the knight on e5 can’t be captured.
+= Pirc, Modern, Aljechin | Pirc, Modern, Alekhine
+- Pirc: 150-Angriff | Pirc: 150 Attack : e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 O-O O-O-O c6 f3
+~ Einfacher Plan: Bh6, h4–h5, Matt auf der h-Linie. | Simple plan: Bh6, h4–h5, mate on the h-file.
+- Modern 1...g6 : e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3
+~ Gleicher Aufbau wie gegen Pirc. | Same setup as against the Pirc.
+- Aljechin 1...Nf6 | Alekhine 1...Nf6 : e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3
+~ Raumvorteil ohne Übertreibung. | More space without overextending.
+- Nimzowitsch 1...Nc6 : e4 Nc6 d4 d5 Nc3 dxe4 d5 Ne5 Qd4 Ng6 Qxe4
+~ d5 vertreibt den Springer, und du holst den Bauern zurück. | d5 kicks the knight and you regain the pawn.
+
+# qgd ; w ; d4 ; 3 ; Damengambit | Queen’s Gambit
+> Weiß bietet einen Bauern an, um das Zentrum zu kontrollieren. | White offers a pawn to control the centre.
+= Abgelehnt (2...e6) | Declined (2...e6)
+- Orthodox : d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4
+~ Klassische Entwicklung. Druck auf d5 über Nc3 und Bg5. | Classical development. Pressure on d5 from Nc3 and Bg5.
+= Angenommen (2...dxc4) | Accepted (2...dxc4)
+- 3.e4 e5 : d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6 O-O
+~ Der Bauer auf d4 läuft nicht weg. Entwicklung zuerst. | The d4 pawn isn’t running away. Development first.
+= Slawisch (2...c6) | Slav (2...c6)
+- Hauptvariante 4...dxc4 | Main line 4...dxc4 : d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4
+~ a4 verhindert ...b5, dann holst du den Bauern zurück. | a4 stops ...b5, then you regain the pawn.
+= Abgelehnt (2...e6) | Declined (2...e6)
+- Abtauschvariante | Exchange variation : d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8 Nge2 c6 O-O
+~ Später Minoritätsangriff mit b4–b5, oder f3 und e4. | Later the minority attack b4–b5, or f3 and e4.
+- Tarrasch 3...c5 : d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Bg5
+~ Schwarz bekommt einen Isolani auf d5. Den belagerst du mit Bg2 und Bg5. | Black gets an isolated d5 pawn. Besiege it with Bg2 and Bg5.
+= Angenommen (2...dxc4) | Accepted (2...dxc4)
+- 3.e4 Nf6 : d4 d5 c4 dxc4 e4 Nf6 e5 Nd5 Bxc4 Nb6 Bd3 Nc6 Ne2
+~ Raumvorteil. Der Läufer auf d3 zielt auf h7. | More space. The d3 bishop aims at h7.
+- Falle: Bauer festhalten mit ...b5? | Trap: holding the pawn with ...b5? : d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3
+~ Qf3 greift den Turm a8 an, und Schwarz verliert eine Figur. | Qf3 attacks the a8 rook and Black loses a piece.
+= Slawisch (2...c6) | Slav (2...c6)
+- Halbslawisch: Meraner | Semi-Slav: Meran : d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 O-O
+~ Dein Plan ist der Vorstoß e4. | Your plan is the e4 push.
+- Abtausch-Slawisch | Exchange Slav : d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Bd3
+~ Ruhig und symmetrisch, du hast den Anzugsvorteil. | Quiet and symmetrical, you have the extra move.
+= Gegengambits | Counter-gambits
+- Albins Gegengambit 2...e5 | Albin Counter-Gambit 2...e5 : d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Bg4 Bg2 Qd7 O-O O-O-O Qb3
+~ Nicht e3? spielen: Darauf folgt die Lasker-Falle mit ...Bb4+. | Don’t play e3?: the Lasker Trap with ...Bb4+ follows.
+- Tschigorin 2...Nc6 | Chigorin 2...Nc6 : d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3
+~ Volles Zentrum. Den Bauern c4 holst du später. | Full centre. Pick up c4 later.
+
+# london ; w ; d4 ; 3 ; Londoner System | London System
+> Ein festes System, das fast immer gleich aufgebaut wird. Ideal für Hobbyspieler. | A solid system with almost always the same setup. Ideal for club players.
+= Gegen ...d5 | Against ...d5
+- Standard mit ...c5 und ...Bd6 | Standard with ...c5 and ...Bd6 : d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3
+~ Die Pyramide c3–d4–e3 steht immer. Nächster Plan: Ne5 und f4. | The c3–d4–e3 pyramid always stands. Next plan: Ne5 and f4.
+= Gegen andere Aufbauten | Against other setups
+- Königsindischer Aufbau | King’s Indian setup : d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3
+~ h3 gibt dem Läufer das Feld h2, falls ...Nh5 kommt. | h3 gives the bishop h2 in case of ...Nh5.
+= Gegen ...d5 | Against ...d5
+- Früher Gegenstoß 2...c5 | Early counter 2...c5 : d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 e6 Ngf3 Bd6 Bg3
+~ Nd2 vor Nf3 deckt e4 und hält dir alles offen. | Nd2 before Nf3 covers e4 and keeps options open.
+- Angriff auf b2 mit ...Qb6 | Hitting b2 with ...Qb6 : d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5 Qxb2 Qxd5 Qxa1 Qb5
+~ Qb3! ist die Antwort auf ...Qb6. Auf ...Bf5 nimmst du einfach: Schwarz holt sich den Turm, aber seine Dame steht auf a1 im Abseits und dein Angriff läuft. | Qb3! answers ...Qb6. Just take on f5: Black grabs the rook, but the queen on a1 is offside while your attack rolls.
+- Mit ...Bf5 | With ...Bf5 : d4 d5 Bf4 Nf6 e3 Bf5 c4 e6 Nc3 c6 Qb3
+~ Steht der Läufer auf f5, ist b7 schwach. Darum c4 und Qb3. | With the bishop on f5, b7 is weak. Hence c4 and Qb3.
+- ...Bd6 und Ne5 | ...Bd6 and Ne5 : d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 Nd2 c5 c3
+~ Der Springer auf e5 ist der Kern deines Angriffs. f4 und Qf3 folgen. | The e5 knight is the heart of your attack. f4 and Qf3 follow.
+= Gegen andere Aufbauten | Against other setups
+- Läuferjagd mit ...Nh5 | Bishop hunt with ...Nh5 : d4 d5 Bf4 Nf6 e3 e6 Nf3 Nh5 Be5 f6 Bg3 Nxg3 hxg3
+~ Du bekommst die offene h-Linie und einen geschwächten schwarzen König. Kommt ...Nh5 schon vor deinem Nf3, schlägt die Dame den Springer einfach. | You get the open h-file and a weakened black king. If ...Nh5 comes before your Nf3, the queen simply takes the knight.
+- Damenindischer Aufbau ...b6 | Queen’s Indian setup ...b6 : d4 Nf6 Bf4 e6 e3 b6 Nf3 Bb7 Bd3 Be7 h3 O-O O-O
+~ Kontrolliere e4 und warte mit Nbd2 und c3 oder c4. | Control e4 and continue with Nbd2 and c3 or c4.
+
+# jobava ; w ; d4 ; 5 ; Jobava-London | Jobava London
+> Bf4 mit Springer auf c3: aggressiver als das normale London. Droht oft Nb5. | Bf4 with the knight on c3: more aggressive than the normal London. Often threatens Nb5.
+= Hauptantworten | Main replies
+- 3...e6 : d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 e3 c6 Nc3 Bd6 Bxd6 Qxd6 f4
+~ Nb5 zwingt den Springer nach a6 an den Rand. | Nb5 forces the knight to the rim on a6.
+- 3...c5 : d4 d5 Nc3 Nf6 Bf4 c5 e3 cxd4 exd4 a6 Nf3 Nc6 Bd3
+~ Nach dem Tausch hast du ein festes Zentrum und e5 für den Springer. | After the trade you have a solid centre and e5 for the knight.
+- 3...Bf5 : d4 d5 Nc3 Nf6 Bf4 Bf5 f3 e6 g4 Bg6 h4 h5 g5 Nfd7 e3
+~ Mit f3, g4 und h4 jagst du den Läufer. | f3, g4 and h4 hunt the bishop.
+- 3...g6 : d4 d5 Nc3 Nf6 Bf4 g6 e3 Bg7 h4 h5 Nf3 O-O Be2
+~ h4 stellt sofort Fragen am Königsflügel. | h4 asks questions on the kingside right away.
+- 3...a6 : d4 d5 Nc3 Nf6 Bf4 a6 e3 e6 Nf3 c5 Be2 Nc6 O-O
+~ ...a6 nimmt dir Nb5. Dann entwickelst du dich normal. | ...a6 takes away Nb5. Then develop normally.
+
+# catalan ; w ; d4 ; 7 ; Katalanisch | Catalan
+> Damengambit mit Läufer auf g2: ständiger Druck auf der langen Diagonale. | Queen’s Gambit with a bishop on g2: constant pressure on the long diagonal.
+= Offen (...dxc4) | Open (...dxc4)
+- Hauptvariante 7.Qc2 | Main line 7.Qc2 : d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7 Bd2
+~ Du holst den Bauern zurück und machst Druck auf c7 und die Diagonale. | You regain the pawn and press c7 and the diagonal.
+- Mit frühem ...c5 | With early ...c5 : d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 O-O Nc6 Qa4 Bd7 Qxc4
+~ Qa4 holt den Bauern mit Tempo. | Qa4 wins the pawn back with tempo.
+= Geschlossen | Closed
+- Mit ...c6 und ...Nbd7 | With ...c6 and ...Nbd7 : d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 Nbd7 Nbd2 b6 e4
+~ Ziel ist immer der Vorstoß e4. | The goal is always the e4 push.
+- Zwischenschach 4...Bb4+ | Check first 4...Bb4+ : d4 Nf6 c4 e6 g3 d5 Bg2 Bb4+ Bd2 Be7 Nf3 O-O O-O c6 Qc2
+~ Schwarz lockt den Läufer nach d2. Du spielst einfach weiter. | Black lures the bishop to d2. Just carry on.
+
+# trompowsky ; w ; d4 ; 3 ; Trompowsky-Angriff | Trompowsky Attack
+> 2.Bg5 gegen 1...Nf6: weg von der Theorie, eigene Stellungen. | 2.Bg5 against 1...Nf6: off the beaten track, your own positions.
+= Hauptantworten | Main replies
+- 2...Ne4 3.Bf4 d5 : d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 cxd4 exd4 Nc6 c3
+~ Wie ein London mit Extratempo, denn der Springer e4 muss bald ziehen. | Like a London with an extra tempo, the e4 knight must move soon.
+- 2...Ne4 3.Bf4 c5 : d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 e4
+~ Du gibst b2 frei und baust ein großes Zentrum. | You offer b2 and build a big centre.
+- 2...e6 3.e4 : d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2 g5 Bc4
+~ Zentrum und Entwicklung gegen das Läuferpaar. | Centre and development versus the bishop pair.
+- 2...d5 3.Bxf6 : d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 g3 c6 Bg2 f5 Ne2
+~ Schwarz hat Doppelbauern, du spielst c4 gegen d5. | Black has doubled pawns, you play c4 against d5.
+- 2...c5 3.Bxf6 : d4 Nf6 Bg5 c5 Bxf6 gxf6 d5 Qb6 Qc1 f5 c4
+~ Qc1 deckt b2. Die Bauern von Schwarz bleiben schwach. | Qc1 guards b2. Black’s pawns stay weak.
+
+# colle ; w ; d4 ; 7 ; Colle-System | Colle System
+> Nf3, e3, Bd3 und dann der Vorstoß e4. Leicht zu lernen. | Nf3, e3, Bd3 and then the e4 break. Easy to learn.
+= Aufbau | Setup
+- Klassisch mit c3 und e4 | Classical with c3 and e4 : d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4
+~ Erst alles entwickeln, dann mit dxc5 und e4 das Zentrum öffnen. | Develop everything, then open the centre with dxc5 and e4.
+- Colle-Zukertort mit b3 | Colle-Zukertort with b3 : d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2
+~ Bb2 und Bd3 zielen beide auf den König. Ne5 und f4 folgen. | Bb2 and Bd3 both aim at the king. Ne5 and f4 follow.
+- Gegen 3...Bf5 | Against 3...Bf5 : d4 d5 Nf3 Nf6 e3 Bf5 c4 e6 Nc3 c6 Bd3 Bxd3 Qxd3
+~ Steht der Läufer draußen, wechselst du mit c4 ins Damengambit. | If the bishop comes out, switch to the Queen’s Gambit with c4.
+
+# d4rep ; w ; d4 ; 3 ; 1.d4: Antworten auf alles andere | 1.d4: answers to everything else
+> Ein Repertoire mit 2.c4 gegen Königsindisch, Nimzo, Grünfeld, Benoni, Holländisch und Gambits. | A 2.c4 repertoire against the King’s Indian, Nimzo, Grünfeld, Benoni, Dutch and gambits.
+= Indische Verteidigungen | Indian Defences
+- Nimzo-Indisch 4.Qc2 | Nimzo-Indian 4.Qc2 : d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7 e3
+~ Qc2 verhindert Doppelbauern. Du bekommst das Läuferpaar. | Qc2 avoids doubled pawns. You get the bishop pair.
+- Nimzo-Indisch 4.e3 | Nimzo-Indian 4.e3 : d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O
+~ Solide Rubinstein-Variante: entwickeln und Spannung halten. | Solid Rubinstein: develop and keep the tension.
+- Damenindisch | Queen’s Indian : d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3
+~ Beide kämpfen um e4. Bg2 stellt sich gegen die Diagonale. | Both fight for e4. Bg2 contests the diagonal.
+- Königsindisch klassisch | King’s Indian classical : d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3
+~ Du kommst am Damenflügel mit c5, Schwarz am Königsflügel. Tempo zählt. | You come with c5 on the queenside, Black on the kingside. Speed counts.
+- Grünfeld: Abtausch mit Rb1 | Grünfeld: Exchange with Rb1 : d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2
+~ Großes Zentrum. Rb1 nimmt den Turm von der Diagonale. | Big centre. Rb1 steps off the diagonal.
+= Benoni und Wolga | Benoni and Benko
+- Modernes Benoni | Modern Benoni : d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 h3 O-O Bd3
+~ h3 und Bd3 nehmen Schwarz das Gegenspiel. Später e5. | h3 and Bd3 take away Black’s counterplay. e5 comes later.
+- Wolga-Gambit angenommen | Benko Gambit accepted : d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 Nf3 Bg7 g3
+~ Bauer mehr. Der König geht nach g2 in Sicherheit. | A pawn up. The king walks to safety on g2.
+= Holländisch und Gambits | Dutch and gambits
+- Holländisch: Leningrader | Dutch: Leningrad : d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3
+~ Fianchetto ist die gesündeste Antwort auf 1...f5. | The fianchetto is the healthiest answer to 1...f5.
+- Budapester Gambit | Budapest Gambit : d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 Be2
+~ Vorsicht nach a3 Ngxe5: Schlägst du dann auf b4, folgt ...Nd3 matt. Mit e3 bist du sicher. | Careful after a3 Ngxe5: if you take on b4, ...Nd3 is mate. e3 keeps you safe.
+- Englund-Gambit 1...e5 | Englund Gambit 1...e5 : d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4 Rb1
+~ Auf keinen Fall Bc3??, dann ...Bb4 und Matt auf c1. Nc3! und du stehst auf Gewinn. | Never Bc3??, then ...Bb4 and mate on c1. Nc3! and you are winning.
+
+# english ; w ; other ; 1 ; Englische Eröffnung | English Opening
+> Flexibel und positionell: Weiß kontrolliert d5 vom Flügel aus. | Flexible and positional: White controls d5 from the flank.
+= Gegen 1...e5 | Against 1...e5
+- Umgekehrtes Sizilianisch | Reversed Sicilian : c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6 O-O Be7
+~ Ein Sizilianer mit Extratempo für dich. | A Sicilian with an extra tempo for you.
+= Gegen andere Züge | Against other moves
+- Symmetrische Variante 1...c5 | Symmetrical 1...c5 : c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 Nf6 O-O O-O d4
+~ Wer zuerst d4 schafft, steht angenehmer. | Whoever gets d4 in first is more comfortable.
+= Gegen 1...e5 | Against 1...e5
+- Vierspringer mit g3 | Four Knights with g3 : c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 a3 O-O b4
+~ Mit a3 und b4 gewinnst du Raum am Damenflügel. | a3 and b4 gain space on the queenside.
+- Mit ...Bb4 | With ...Bb4 : c4 e5 Nc3 Nf6 g3 Bb4 Bg2 O-O Nf3 Re8 O-O e4 Nd4
+~ Der Springer steht auf d4 stark. Danach d3 gegen e4. | The knight is strong on d4. Then d3 against e4.
+- Botwinnik-Aufbau | Botvinnik setup : c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 e4 Nge7 Nge2 O-O O-O
+~ Bauern auf c4, d3, e4. Danach f4 oder Rb1 mit b4. | Pawns on c4, d3, e4. Then f4 or Rb1 with b4.
+= Gegen andere Züge | Against other moves
+- Mikenas-Angriff | Mikenas Attack : c4 Nf6 Nc3 e6 e4 d5 e5 d4 exf6 dxc3 bxc3 Qxf6 d4
+~ Schnell und scharf gegen ...Nf6 mit ...e6. | Fast and sharp against ...Nf6 with ...e6.
+- Gegen 1...c6 | Against 1...c6 : c4 c6 e4 d5 exd5 cxd5 d4 Nf6 Nc3 e6 Nf3
+~ Übergang in den Panow-Angriff gegen Caro-Kann. | Transposes to the Panov Attack against the Caro-Kann.
+
+# reti ; w ; other ; 3 ; Réti und Königsindischer Angriff | Réti and King’s Indian Attack
+> 1.Nf3 mit g3 und Bg2: ein System, das gegen fast alles geht. | 1.Nf3 with g3 and Bg2: a system that works against almost everything.
+= Königsindischer Angriff | King’s Indian Attack
+- Gegen ...e6 und ...c5 | Against ...e6 and ...c5 : Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O Nbd2 c5 e4 Nc6 Re1
+~ Plan: e5, dann Nf1, h4 und Angriff am Königsflügel. | Plan: e5, then Nf1, h4 and a kingside attack.
+- Gegen ...Bg4 | Against ...Bg4 : Nf3 d5 g3 Nf6 Bg2 c6 O-O Bg4 d3 Nbd7 Nbd2 e5 e4
+~ h3 fragt später den Läufer. e4 macht das Spiel auf. | h3 questions the bishop later. e4 opens the game.
+= Réti mit c4 | Réti with c4
+- 2...d4 : Nf3 d5 c4 d4 g3 Nc6 Bg2 e5 d3 Nf6 O-O
+~ Ein Benoni mit vertauschten Farben und Extratempo. | A Benoni with colours reversed and an extra tempo.
+- 2...dxc4 : Nf3 d5 c4 dxc4 e3 Nf6 Bxc4 e6 O-O c5 b3
+~ Bauer zurück und gesunde Entwicklung. | Pawn back and healthy development.
+- 2...e6 : Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2
+~ Beide Läufer auf den langen Diagonalen. | Both bishops on the long diagonals.
+
+# larsen ; w ; other ; 3 ; Larsen-Eröffnung (1.b3) | Larsen’s Opening (1.b3)
+> 1.b3 mit Bb2: ungewohnt für den Gegner und leicht zu merken. | 1.b3 with Bb2: unfamiliar for opponents and easy to remember.
+= Hauptantworten | Main replies
+- 1...e5 : b3 e5 Bb2 Nc6 e3 Nf6 Bb5 Bd6 Na3 a6 Bxc6 dxc6 Nc4
+~ Alles dreht sich um den Bauern e5. | Everything revolves around the e5 pawn.
+- 1...d5 : b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7 c4 O-O Nc3 c5 cxd5
+~ Kontrolliere e5 und greife d5 mit c4 an. | Control e5 and attack d5 with c4.
+- 1...Nf6 : b3 Nf6 Bb2 g6 Nf3 Bg7 g3 O-O Bg2 d6 d4 c5 O-O
+~ Doppeltes Fianchetto, ruhiges Spiel. | Double fianchetto, calm play.
